@@ -763,5 +763,6 @@ new IntersectionObserver(function(es){es.forEach(function(e){
  if(e.intersectionRatio<0.25){v.muted=true;if(!v.paused)v.pause();v.dataset.auto="1"}
  else if(v.dataset.auto==="1"){v.dataset.auto="";var p=v.play();if(p&&p.catch)p.catch(function(){})}
 })},{threshold:[0,0.25,0.5]}).observe(v)})();</script>
+<script id="vvis">(function(){try{setInterval(function(){var vs=document.querySelectorAll("#vstyleGrid video");var h=window.innerHeight||800;vs.forEach(function(v){var r=v.getBoundingClientRect();var vis=Math.min(r.bottom,h)-Math.max(r.top,0);if(vis<r.height*0.3){if(!v.paused)v.pause();v.muted=true}})},250)}catch(e){}})();</script>
 </body>
 </html>
