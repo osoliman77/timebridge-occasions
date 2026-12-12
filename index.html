@@ -33,6 +33,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 
 </style>
 <style id="refin">.refinf{display:flex;flex-direction:column;gap:10px;min-width:0}.refrow .in.rn,.refrow .in.rd{width:100%;box-sizing:border-box;background:#fff!important;color:#1a1530!important;border:2px solid rgba(245,196,81,.9)!important;border-radius:12px;padding:12px 14px;font-size:1rem;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.25)}.refrow .in.rn::placeholder,.refrow .in.rd::placeholder{color:#6b6585!important;opacity:1}.refrow .in.rd{min-height:76px;resize:vertical}.refrow .in.rn:focus,.refrow .in.rd:focus{outline:3px solid rgba(245,196,81,.45);border-color:#f5c451!important}@media(max-width:560px){.refrow{grid-template-columns:1fr!important}.refdrop{height:150px!important;min-height:150px!important}}</style>
+<style id="topfix">.sample{padding-top:6px;margin-bottom:6px}.sample h2{font-size:1.05rem;margin:0 0 6px;text-align:center;color:var(--gold)}.sample p{display:none}.sample .vwrap{max-width:300px;border-radius:16px}@media (max-width:820px){.stage{order:0!important}}</style>
 </head>
 <body>
 <div class="sbar" id="sbar" hidden role="region" aria-label="Sample player"><button type="button" id="sbPlay" aria-label="play/pause">⏸</button><div class="sbmid"><b id="sbTitle"></b><input type="range" id="sbSeek" min="0" max="100" value="0" step="0.1" aria-label="seek"></div><button type="button" id="sbClose" aria-label="close">✕</button></div>
@@ -132,6 +133,7 @@ body{background:radial-gradient(1200px 700px at 90% -10%,rgba(255,106,92,.14),tr
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,16px)}}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.stage{max-width:260px;order:-1}}
 </style>
+  <section class="sample" id="sample"><h2 data-t="sampleH">A sample of our work</h2><p data-t="sampleP2">An anniversary video made from a couple's story.</p><div class="vwrap"><video id="sampleVid" autoplay muted playsinline preload="auto" controls poster="img/sample_poster.jpg" src="img/sample_hd_0.mp4"></video><button type="button" id="unmute" class="unmute" data-t="unmute">🔊 Turn sound on</button></div></section>
   <section class="hero">
     <div>
       <h1 data-t-html="heroTitle">Make a song for <em>your loved ones</em>, as fast as you can</h1>
@@ -149,7 +151,6 @@ body{background:radial-gradient(1200px 700px at 90% -10%,rgba(255,106,92,.14),tr
     </div>
   </section>
   <div class="ctr" id="ctrBand" role="status"><div class="ctrin"><span class="ctrdot" aria-hidden="true"></span><b class="ctrnum" id="ctrNum" dir="ltr">1,251</b><span class="ctrlbl" data-t="ctrLbl">How many occasion requests fulfilled</span></div></div>
-  <section class="sample" id="sample"><h2 data-t="sampleH">A sample of our work</h2><p data-t="sampleP2">An anniversary video made from a couple's story.</p><div class="vwrap"><video id="sampleVid" autoplay muted playsinline preload="auto" controls poster="img/sample_poster.jpg" src="img/sample_hd_0.mp4"></video><button type="button" id="unmute" class="unmute" data-t="unmute">🔊 Turn sound on</button></div></section>
 
 <style>
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding-bottom:70px}
