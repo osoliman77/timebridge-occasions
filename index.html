@@ -265,6 +265,9 @@ textarea.in{min-height:96px;resize:vertical}
       </section>
 
       <div class="disc" role="note"><b aria-hidden="true">ⓘ</b><p data-t="disc">Down payment note</p></div>
+      <div class="disc cloud" role="note"><b aria-hidden="true">☁</b><div><p data-t="cloudP">Disclaimer: the photos, names, messages and all the details you submit will be processed through a cloud solution (email, Google Drive and AI tools) so we can make your song and video. Please upload only content you have the right to share.</p>
+        <label class="cloudchk"><input type="checkbox" id="cloudOk"> <span data-t="cloudL">I understand and agree that my images and data will be processed through a cloud solution.</span></label>
+        <p class="err" id="e-cloud"></p></div></div>
       <button class="submit" type="submit" id="submitBtn"><span data-t="submit">Send my request</span> <span aria-hidden="true">✦</span></button>
       <p class="hint" style="margin-top:10px" data-t="submitNote">We review every request personally and reply the way you choose.</p>
     </form>
@@ -350,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 .vcard[aria-pressed=true] .ck{display:grid}
 .disc{display:flex;gap:12px;align-items:flex-start;background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.5);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
 .disc b{color:var(--gold);font-size:1.15rem}
-.disc p{margin:0;font-size:.95rem}
+.disc p{margin:0;font-size:.95rem}.cloudchk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-weight:700;cursor:pointer}.cloudchk input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:none}.disc.cloud>div{flex:1}
 .price{margin-top:14px;background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px 14px 4px}
 .price .hl dd{color:var(--mint);font-size:1.1rem}
 .samp{display:inline-block;margin-top:8px;font-size:.72rem;font-weight:700;color:#2a1a05;background:var(--gold);padding:2px 9px;border-radius:999px}
@@ -416,7 +419,7 @@ var T = {
   s4:"Do you want a song?",s4h:"Choose Yes or No. A personal song with their name in the lyrics.",yes:"Yes",no:"No",langQ:"Choose the song language",langEn:"English (recommended)",langAr:"Arabic",langEg:"Egyptian Arabic",styleQ:"Choose the music type",
   s5:"Add a video clip?",s5h:"Choose Yes or No. A short cinematic clip built from their photo, with the song if you chose one.",
   s6:"Your details",s6h:"So we can send you the finished video.",yourName:"Your name",email:"Email",wa:"WhatsApp number (optional)",waReq:"WhatsApp number",
-  replyQ:"Choose how we reply to you",viaWa:"WhatsApp",viaEmail:"Email",eWa:"Please enter your WhatsApp number so we can reply there.",submit:"Send my request",submitNote:"We review every request personally and reply the way you choose.",sum:"Your order",payHint:"Ready to go? Pay securely online with Paymob.",pay:"Pay the down payment",
+  replyQ:"Choose how we reply to you",viaWa:"WhatsApp",viaEmail:"Email",eWa:"Please enter your WhatsApp number so we can reply there.",submit:"Send my request",cloudP:"Disclaimer: the photos, names, messages and all the details you submit will be processed through a cloud solution (email, Google Drive and AI tools) so we can make your song and video. Please upload only content you have the right to share.",cloudL:"I understand and agree that my images and data will be processed through a cloud solution.",eCloud:"Please tick the box to confirm you agree.",submitNote:"We review every request personally and reply the way you choose.",sum:"Your order",payHint:"Ready to go? Pay securely online with Paymob.",pay:"Pay the down payment",
   waNote:"You can follow your request on WhatsApp: +201120330026. After payment, please send a screenshot of the payment receipt there to confirm.",  doneT:"Request received",doneP:"Thank you! We have your details. Please pay the down payment with the button below, then tap \"I have paid\". We start once it is confirmed.",paidBtn:"I have paid the down payment",paidThanks:"Thank you! We will confirm your payment and start working.",depLbl:"Down payment due:",again:"Make another request",foot:"Made with love by Time Bridge · جسر الزمن",
   ctrLbl:"How many occasion requests fulfilled",refQ:"Reference images for the video (optional, up to 3)",refH:"Add objects, places, pets or items you want to appear in the video. Give each one a name and a short description.",refName:"Name (e.g. My dog Max)",refDesc:"Describe it and how it appears",tRef:"Reference",refExLbl:"Examples of reference images",exDog:"My dog",exHouse:"My house",exSchool:"My school",refEx0:"e.g. My dog Max",refEx1:"e.g. My house",refEx2:"e.g. My school",tPhoto:"Photo of",tDrop:"Tap or drop a photo",tChange:"Remove",
   sFor:"For",sOcc:"Occasion",sSong:"Song",sVideo:"Video clip",sPhotos:"Photos",sBy:"From",none:"—",noSong:"No song",noVideo:"No video",
@@ -429,7 +432,7 @@ var T = {
   s4:"هل تريد أغنية؟",s4h:"اختر نعم أو لا. أغنية شخصية يظهر اسمه في كلماتها.",yes:"نعم",no:"لا",langQ:"اختر لغة الأغنية",langEn:"الإنجليزية (موصى بها)",langAr:"العربية",langEg:"العربية المصرية",styleQ:"اختر نوع الموسيقى",
   s5:"هل تريد مقطع فيديو؟",s5h:"اختر نعم أو لا. مقطع سينمائي قصير من صورته، مع الأغنية إن اخترتها.",
   s6:"بياناتك",s6h:"لنرسل لك الفيديو الجاهز.",yourName:"اسمك",email:"البريد الإلكتروني",wa:"رقم واتساب (اختياري)",waReq:"رقم واتساب",
-  replyQ:"اختر طريقة الرد عليك",viaWa:"واتساب",viaEmail:"البريد الإلكتروني",eWa:"من فضلك اكتب رقم واتساب لنرد عليك عليه.",submit:"أرسل طلبي",submitNote:"نراجع كل طلب بنفسنا ونرد عليك بالطريقة التي تختارها.",sum:"طلبك",payHint:"جاهز؟ ادفع بأمان عبر باي موب.",pay:"ادفع العربون",
+  replyQ:"اختر طريقة الرد عليك",viaWa:"واتساب",viaEmail:"البريد الإلكتروني",eWa:"من فضلك اكتب رقم واتساب لنرد عليك عليه.",submit:"أرسل طلبي",cloudP:"تنبيه: الصور والأسماء والرسائل وكل البيانات التي ترسلها ستتم معالجتها من خلال حل سحابي (Cloud) (البريد وجوجل درايف وأدوات الذكاء الاصطناعي) لنتمكن من تصميم أغنيتك وفيديوك. من فضلك ارفع فقط ما لديك الحق في مشاركته.",cloudL:"أفهم وأوافق على أن صوري وبياناتي ستتم معالجتها من خلال حل سحابي (Cloud).",eCloud:"من فضلك علّم على المربع لتأكيد موافقتك.",submitNote:"نراجع كل طلب بنفسنا ونرد عليك بالطريقة التي تختارها.",sum:"طلبك",payHint:"جاهز؟ ادفع بأمان عبر باي موب.",pay:"ادفع العربون",
   waNote:"تقدر تتابع طلبك عبر واتساب على الرقم ‎+201120330026‎. وبعد الدفع أرسل لقطة شاشة (سكرين شوت) للدفع هناك للتأكيد.",  doneT:"تم استلام طلبك",doneP:"شكراً لك! وصلتنا بياناتك. من فضلك ادفع العربون بالزر أدناه ثم اضغط «دفعت العربون». سنبدأ العمل بعد تأكيده.",paidBtn:"دفعت العربون",paidThanks:"شكراً لك! سنتأكد من الدفع ونبدأ العمل.",depLbl:"العربون المطلوب:",again:"طلب جديد",foot:"صُنع بحب من جسر الزمن · Time Bridge",
   ctrLbl:"عدد طلبات المناسبات التي تم تنفيذها",refQ:"صور مرجعية للفيديو (اختياري، حتى 3 صور)",refH:"أضف أشياء أو أماكن أو حيوانات أليفة تريد ظهورها في الفيديو، وأعطِ كل صورة اسماً ووصفاً قصيراً.",refName:"الاسم (مثال: كلبي ماكس)",refDesc:"الوصف وكيف تظهر في الفيديو",tRef:"مرجع",refExLbl:"أمثلة على الصور المرجعية",exDog:"كلبي",exHouse:"بيتي",exSchool:"مدرستي",refEx0:"مثال: كلبي ماكس",refEx1:"مثال: بيتي",refEx2:"مثال: مدرستي",tPhoto:"صورة",tDrop:"اضغط أو اسحب صورة",tChange:"حذف",
   sFor:"إلى",sOcc:"المناسبة",sSong:"الأغنية",sVideo:"مقطع الفيديو",sPhotos:"الصور",sBy:"من",none:"—",noSong:"بدون أغنية",noVideo:"بدون فيديو",
@@ -694,6 +697,7 @@ function validate(){
   var em=$("email").value.trim();
   var waBad=S.reply==="whatsapp"&&$("wa").value.replace(/\D/g,"").length<8;
   bad("e-you",(!$("yourName").value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))?tr("eYou"):(waBad?tr("eWa"):""),["yourName","email"]);
+  bad("e-cloud",$("cloudOk").checked?"":tr("eCloud"));
   if(first)$(first).scrollIntoView({behavior:"smooth",block:"center"});
   return ok;
 }
@@ -719,7 +723,7 @@ $("form").addEventListener("submit",function(e){
     wantVideo:S.video,videoLength:S.video?(S.long?"full video (more than 1 minute)":"1 minute"):null,longVideoTicked:!!S.long,
     videoStyle:S.video?VST[S.vstyle][0]:null,videoStyleAr:S.video?VST[S.vstyle][1]:null,videoStyleDescription:S.video?VST[S.vstyle][2]:null,
     estimatedTotal:c.total,downPayment:c.down,remainingBalance:c.total-c.down,depositLink:DEPOSIT_LINK,currency:PRICING.currency.en,
-    photoCount:ph.length,photos:ph,referenceCount:refList().length,refs:refList(),
+    cloudConsent:true,photoCount:ph.length,photos:ph,referenceCount:refList().length,refs:refList(),
     agreementAccepted:!!($("agree")&&$("agree").checked),userAgent:navigator.userAgent,timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")};
   var finish=function(demo){ctrBump();b.disabled=false;b.firstElementChild.textContent=tr("submit");$("depAmt").textContent=tr("depLbl")+" "+fmt(calc().down);$("done").hidden=false;$("demoNote").hidden=!demo;$("demoNote").textContent=demo?tr("demo"):"";burst()};
   if(!ENDPOINT){setTimeout(function(){finish(true)},600);return}
