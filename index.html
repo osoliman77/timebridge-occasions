@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Bridge Occasion Videos</title>
+<meta name="claude:search" content="Order form for a personalised celebration song and short video made for birthdays, anniversaries and other occasions. The visitor enters the name of the person being honoured, uploads one or two photos, picks the occasion, song language and music style, and sees a live order summary with a payment button. Dark night-blue design with gold and coral accents, English and Arabic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: hero on top, then a numbered 6-step form on the left and a sticky live order summary on the right. */
+:root{
+  --ink:#0e1522; --panel:#162033; --panel2:#1d2a42; --line:#2b3a57;
+  --text:#f6efe3; --muted:#a9b4c8; --gold:#f5b942; --coral:#ff6a5c; --mint:#5fe3b5;
+  --display:'Fraunces','Cairo',Georgia,serif; --body:'DM Sans','Cairo',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[dir=rtl] body,[dir=rtl] input,[dir=rtl] textarea,[dir=rtl] select,[dir=rtl] button{font-family:'Cairo','DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+a{color:var(--gold)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vwrap{position:relative;max-width:720px;margin:0 auto}.vwrap video{display:block;max-width:100%}.unmute{position:absolute;inset-block-end:58px;inset-inline-start:12px;background:var(--gold);color:#2a1a05;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}.sample{margin:0 0 34px;text-align:center}.sample h2{font-size:1.5rem;margin:0 0 6px}.sample p{color:var(--muted);margin:0 auto 14px;max-width:56ch}.sample video{width:100%;max-width:720px;aspect-ratio:16/9;border-radius:18px;border:2px solid var(--line);background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.longopt{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:var(--ink)}.longopt input{width:22px;height:22px;accent-color:var(--gold);margin-top:2px;flex:none}.longopt small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}.longopt:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.28)}
+.pbar{display:none}
+@media (max-width:980px){.pbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:50;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:rgba(14,21,34,.96);border-top:1px solid var(--gold);backdrop-filter:blur(8px);font-size:.95rem}.pbar b{color:var(--gold);font-size:1.15rem}body{padding-bottom:64px}}
+.samp-panel{margin-top:14px;padding:14px;border:1.5px dashed var(--gold);border-radius:14px;background:rgba(245,185,66,.06)}.play{background:var(--gold);color:#2a1a05;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:1rem}.play[disabled]{opacity:.55;cursor:not-allowed}.samp-note{color:var(--muted);font-size:.82rem;margin:8px 0 0}.lyr{white-space:pre-wrap;font-family:inherit;margin:10px 0 0;padding:10px 12px;background:var(--ink);border-radius:10px;font-size:.9rem;line-height:1.7;color:var(--text)}
+
+</style>
+</head>
+<body>
+<div class="sbar" id="sbar" hidden role="region" aria-label="Sample player"><button type="button" id="sbPlay" aria-label="play/pause">⏸</button><div class="sbmid"><b id="sbTitle"></b><input type="range" id="sbSeek" min="0" max="100" value="0" step="0.1" aria-label="seek"></div><button type="button" id="sbClose" aria-label="close">✕</button></div>
+
+
+<style>
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(600px 400px at 85% -5%,rgba(255,106,92,.22),transparent 70%),
+  radial-gradient(700px 500px at 5% 15%,rgba(245,185,66,.16),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--coral));display:grid;place-items:center;color:#2a1305;font-style:normal;font-weight:800}
+.lang{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:700}
+.lang button[aria-pressed=true]{background:var(--gold);color:#2a1a05}
+</style>
+<style id="polish">
+#order[hidden],#refBox[hidden],.lyr[hidden],.warn[hidden],#lyrOwnBox[hidden]{display:none!important}
+
+/* ===== polish layer ===== */
+body{background:radial-gradient(1200px 700px at 90% -10%,rgba(255,106,92,.14),transparent 60%),radial-gradient(900px 600px at -10% 10%,rgba(245,185,66,.12),transparent 60%),#0b1220}
+.glow{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(-2%,3%) scale(1.06)}}
+.top{box-shadow:0 0 0 100vmax rgba(11,18,32,.72);clip-path:inset(0 -100vmax);position:sticky;top:0;z-index:40;margin:0 -20px;padding:12px 20px;background:rgba(11,18,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand i{box-shadow:0 6px 18px rgba(255,106,92,.45)}
+.ctr{display:flex;justify-content:center;padding:14px 16px 0}
+.ctrin{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(95,227,181,.08);border:1px solid rgba(95,227,181,.35);font-size:.8rem;color:var(--muted)}
+.ctrnum{font-size:1rem;color:#fff;font-weight:800;font-variant-numeric:tabular-nums}.ctrlbl{font-size:.78rem}
+.ctrdot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(95,227,181,.7);animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(95,227,181,0)}100%{box-shadow:0 0 0 0 rgba(95,227,181,0)}}
+.sample{padding-top:8px}.sample h2{font-size:clamp(1.4rem,4vw,2rem)}
+.vwrap{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(245,185,66,.25)}
+.hero h1{letter-spacing:-.02em}
+.cta{position:relative;overflow:hidden;box-shadow:0 12px 34px rgba(245,185,66,.35)}
+.cta::after{content:"";position:absolute;top:0;inset-inline-start:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite}@keyframes shine{0%{inset-inline-start:-60%}60%,100%{inset-inline-start:130%}}
+.pills span{backdrop-filter:blur(6px);transition:.2s}.pills span:hover{border-color:var(--gold);color:var(--text);transform:translateY(-2px)}
+.phone{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.step{position:relative;border:1px solid rgba(255,255,255,.08)!important;background:linear-gradient(160deg,rgba(29,42,66,.85),rgba(18,27,44,.9))!important;border-radius:24px!important;box-shadow:0 18px 44px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s,border-color .25s}
+.step:hover{border-color:rgba(245,185,66,.35)!important;box-shadow:0 22px 52px rgba(0,0,0,.45)}
+.step .num{box-shadow:0 8px 20px rgba(255,106,92,.45);font-weight:800}
+.step h2{letter-spacing:-.01em}
+.chips button,.chips .chip{transition:transform .15s,box-shadow .2s,background .2s,border-color .2s}
+.chips button:hover{transform:translateY(-2px);border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,var(--gold),#ffd27a)!important;color:#2a1a05!important;border-color:transparent!important;box-shadow:0 8px 22px rgba(245,185,66,.4);transform:translateY(-1px)}
+.seg button{transition:.2s}.seg button[aria-pressed=true]{box-shadow:0 6px 16px rgba(245,185,66,.35)}
+.in,textarea.in{transition:border-color .2s,box-shadow .2s}.in:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,185,66,.18);outline:0}
+.drop{transition:.2s}.drop:hover{border-color:var(--gold);background:rgba(245,185,66,.06)}
+.vgrid>*{transition:transform .2s,box-shadow .2s}.vgrid>*:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.45)}
+.refrow{transition:.2s}.refrow:hover{border-color:rgba(245,196,81,.4)}
+.refexi.img{transition:transform .25s}.refex:hover .refexi.img{transform:scale(1.05) rotate(-1deg)}
+.f.pick{color:var(--gold);font-weight:800}.f.pick::after{content:"  ⬇";font-size:.9em;opacity:.85}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.in-view{opacity:1;transform:none}
+@media (max-width:820px){
+  .wrap{padding:0 14px}.top{margin:0 -14px;padding:10px 14px}
+  .hero{padding:12px 0 28px;gap:22px}.hero h1{font-size:clamp(2rem,9vw,2.6rem)}.hero p{font-size:1rem}
+  .cta{width:100%;justify-content:center}
+  .step{padding:18px!important;border-radius:20px!important}
+  .chips button{padding:9px 14px}
+  #langSeg,.seg{display:flex;flex-wrap:wrap}.seg button{flex:1 1 auto;min-height:44px}
+  #langSeg{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px}#langSeg button{padding:10px 4px;font-size:.88rem;line-height:1.25}
+  .ctrlbl{font-size:.72rem}.ctrin{padding:5px 12px}
+}
+</style>
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><i>TB</i><span data-t="brand">Time Bridge</span></div>
+    <button type="button" id="resetBtn" class="rstbtn" hidden data-t="rstBtn">↺ Start over</button>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-ar" aria-pressed="true">عربي</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+<style>
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:28px 0 44px}
+.hero h1{font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.04;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:52ch;margin:18px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),#ffd27a);color:#2a1a05;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:14px;box-shadow:0 10px 30px rgba(245,185,66,.25);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{font-size:.85rem;border:1px solid var(--line);background:var(--panel);padding:5px 12px;border-radius:999px;color:var(--muted)}
+.stage{position:relative;aspect-ratio:9/12;max-width:340px;margin-inline:auto;width:100%}
+.phone{position:absolute;inset:0;border-radius:34px;border:1px solid var(--line);background:linear-gradient(160deg,#25365a,#141d30);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;display:grid;place-items:center;text-align:center;padding:24px}
+.phone::before{content:"";position:absolute;inset:-30% -30% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,92,.55),transparent 65%);animation:float 7s ease-in-out infinite}
+.phone::after{content:"";position:absolute;inset:auto auto -25% -25%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(245,185,66,.5),transparent 65%);animation:float 9s ease-in-out infinite reverse}
+.phone .inner{position:relative;z-index:1}
+.phone .tag{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.phone .big{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1.1;margin:10px 0}
+.phone .sub{color:var(--muted);font-size:.95rem}
+.bars{display:flex;gap:4px;justify-content:center;align-items:end;height:36px;margin-top:20px}
+.bars b{width:5px;border-radius:3px;background:var(--mint);animation:eq 1.1s ease-in-out infinite}
+.bars b:nth-child(2n){animation-delay:.2s;background:var(--gold)}
+.bars b:nth-child(3n){animation-delay:.4s;background:var(--coral)}
+.bars b:nth-child(4n){animation-delay:.6s}
+@keyframes eq{0%,100%{height:8px}50%{height:34px}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,16px)}}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.stage{max-width:260px;order:-1}}
+</style>
+  <div class="ctr" id="ctrBand" role="status"><div class="ctrin"><span class="ctrdot" aria-hidden="true"></span><b class="ctrnum" id="ctrNum" dir="ltr">1,251</b><span class="ctrlbl" data-t="ctrLbl">How many occasion requests fulfilled</span></div></div>
+  <section class="sample" id="sample"><h2 data-t="sampleH">A sample of our work</h2><p data-t="sampleP2">An anniversary video made from a couple's story.</p><div class="vwrap"><video id="sampleVid" autoplay muted playsinline preload="auto" controls poster="img/sample_poster.jpg" src="img/sample_hd_0.mp4"></video><button type="button" id="unmute" class="unmute" data-t="unmute">🔊 Turn sound on</button></div></section>
+  <section class="hero">
+    <div>
+      <h1 data-t-html="heroTitle">A song and a video made <em>just for them</em></h1>
+      <p data-t="heroSub">Tell us who the moment is for. We turn your photos and your words into a personal song and a short video clip they will keep forever.</p>
+      <a class="cta" href="#order"><span data-t="heroCta">Start your order</span><span aria-hidden="true">→</span></a>
+      <div class="pills"><span data-t="pill1">Birthdays</span><span data-t="pill2">Anniversaries</span><span data-t="pill3">Weddings</span><span data-t="pill4">Graduations</span><span data-t="pill5">And any occasion</span></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone"><div class="inner">
+        <div class="tag" data-t="demoTag">Happy birthday</div>
+        <div class="big" id="demoName">Sara</div>
+        <div class="sub" data-t="demoSub">A song, a video, your story</div>
+        <div class="bars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      </div></div>
+    </div>
+  </section>
+
+<style>
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start;padding-bottom:70px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:18px}
+.step header{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.num{flex:none;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--coral));color:#2a1305;font-weight:800;display:grid;place-items:center}
+.step h2{font-size:1.35rem}
+.photoNote{background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.45);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:.92rem;line-height:1.6}
+.hint{color:var(--muted);font-size:.92rem;margin:2px 0 0}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:12px 0 6px}
+.in{width:100%;background:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s}
+.in:focus{border-color:var(--gold);outline:none}
+.in.bad{border-color:var(--coral)}
+textarea.in{min-height:96px;resize:vertical}
+.seg{display:inline-flex;background:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:9px 18px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1a05}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--coral);font-size:.85rem;margin:6px 0 0;min-height:0}
+@media (max-width:980px){.layout{grid-template-columns:1fr}}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.step{padding:18px}}
+</style>
+  <main class="layout" id="order" hidden>
+    <form id="form" novalidate>
+
+      <section class="step" id="s1">
+        <header><div class="num">1</div><div><h2 data-t="s1">Who is the video for?</h2><p class="hint" data-t="s1h">Write the name exactly as you want it sung and shown.</p></div></header>
+        <div class="seg" role="group" id="countSeg" aria-label="Number of people">
+          <button type="button" data-n="1" aria-pressed="true" data-t="one">One person</button>
+          <button type="button" data-n="2" aria-pressed="false" data-t="two">Two people</button>
+        </div>
+        <div class="row2" id="names">
+          <div><label class="f" for="name1" data-t="name1">Name of the person</label><input class="in" id="name1" autocomplete="off" data-p="namePh" placeholder="e.g. Sara"></div>
+          <div id="name2wrap" hidden><label class="f" for="name2" data-t="name2">Name of the second person</label><input class="in" id="name2" autocomplete="off" data-p="namePh2" placeholder="e.g. Omar"></div>
+        </div>
+        <p class="err" id="e-names"></p>
+      </section>
+
+      <section class="step" id="s2">
+        <header><div class="num">2</div><div><h2 data-t="s2">Upload their photo</h2><p class="hint" data-t="s2h">A clear photo of the face works best. JPG or PNG.</p></div></header>
+        <div class="row2" id="slots"></div>
+        <p class="note photoNote" data-t="photoWarn">Important: upload the photo in the highest resolution you have (sharp, well-lit, face clearly visible) to get the best simulation. Low-quality or blurry photos give weaker results.</p><p class="err" id="e-photos"></p>
+      </section>
+
+      <section class="step" id="s3">
+        <header><div class="num">3</div><div><h2 data-t="s3">What are we celebrating?</h2><p class="hint" data-t="s3h">Pick one, or write your own.</p></div></header>
+        <div class="chips" id="occChips" role="group" aria-label="Occasion"></div>
+        <div id="occOtherWrap" hidden><label class="f" for="occOther" data-t="occOther">Your occasion</label><input class="in" id="occOther" data-p="occPh" placeholder="e.g. New job, Hajj return"></div>
+        <label class="f" for="notes" data-t="notes">Anything we should mention? (optional)</label>
+        <textarea class="in" id="notes" data-p="notesPh" placeholder="Their age, a nickname, an inside joke, what they love, your message to them…"></textarea>
+        <p class="err" id="e-occ"></p>
+      </section>
+
+      <section class="step" id="s4">
+        <header><div class="num">4</div><div><h2 data-t="s4">Do you want a song?</h2><p class="hint" data-t="s4h">A personal song with their name in the lyrics.</p></div></header>
+        <div class="seg" role="group" id="songSeg" aria-label="Song">
+          <button type="button" data-v="yes" aria-pressed="true" data-t="yes">Yes</button>
+          <button type="button" data-v="no" aria-pressed="false" data-t="no">No</button>
+        </div>
+        <div id="songOpts">
+          <label class="f pick" data-t="langQ">Song language</label>
+          <div class="seg" role="group" id="langSeg" aria-label="Song language">
+            <button type="button" data-v="en" aria-pressed="true" data-t="langEn">English (recommended)</button>
+            <button type="button" data-v="ar" aria-pressed="false" data-t="langAr">Arabic</button>
+            <button type="button" data-v="eg" aria-pressed="false" data-t="langEg">Egyptian Arabic</button>
+          </div>
+          <div class="warn" id="arWarn" hidden role="note">
+            <b>⚠</b>
+            <div><p lang="ar" dir="rtl">تنبيه: جودة الغناء باللغة العربية بالذكاء الاصطناعي ليست ممتازة، لذلك ننصح باختيار اللغة الإنجليزية للحصول على أفضل نتيجة.</p>
+            <p lang="en" dir="ltr">Heads-up: AI singing in Arabic is not as good as in English, so we recommend English for the best result.</p></div>
+          </div>
+          <label class="f pick" data-t="lyrQ">Song lyrics</label>
+          <div class="seg" role="group" id="lyrSeg" aria-label="Lyrics">
+            <button type="button" data-v="us" aria-pressed="true" data-t="lyrUs">Write them for me</button>
+            <button type="button" data-v="own" aria-pressed="false" data-t="lyrOwn">I'll write my own lyrics</button>
+          </div>
+          <div id="lyrOwnBox" hidden>
+            <textarea class="in" id="lyrics" rows="7" data-p="lyrPh" placeholder="Write your lyrics here…"></textarea>
+            <div class="warn" role="note"><b>⚠</b><div><p lang="ar" dir="rtl">تنبيه: لو الأغنية بالعربي، اكتب الكلمات بنفس طريقة النطق التي ترغب بها (مثلاً بالتشكيل أو بالنطق المصري كما تحب أن تُغنّى).</p><p lang="en" dir="ltr">Heads-up: if the song is in Arabic, write the lyrics exactly as you want them pronounced.</p></div></div>
+          </div>
+          <label class="f pick" data-t="styleQ">Music style</label>
+          <div class="chips" id="styleChips" role="group" aria-label="Music style"></div>
+          <div class="samp-panel" id="sampPanel" hidden><button type="button" class="play" id="sampBtn"><span id="sampIcon">▶</span> <span id="sampTxt"></span></button><audio id="sampAudio" preload="none"></audio><p class="samp-note" id="sampNote"></p><pre class="lyr" id="sampLyr" hidden></pre></div>
+          <p class="err" id="e-style"></p>
+        </div>
+      </section>
+
+      <section class="step" id="s5">
+        <header><div class="num">5</div><div><h2 data-t="s5">Add a video clip?</h2><p class="hint" data-t="s5h">A short cinematic clip built from their photo, with the song if you chose one.</p></div></header>
+        <div class="seg" role="group" id="videoSeg" aria-label="Video clip">
+          <button type="button" data-v="yes" aria-pressed="false" data-t="yes">Yes</button>
+          <button type="button" data-v="no" aria-pressed="true" data-t="no">No</button>
+        </div>
+        <div id="videoOpts" hidden><label class="f pick" data-t="vstyleQ">Video style</label><div class="vgrid" id="vstyleGrid" role="group" aria-label="Video style"></div><p class="err" id="e-vstyle"></p><label class="f pick" data-t="refUseQ">Choose: add reference images to the video?</label><div class="seg" role="group" id="refUseSeg" aria-label="Reference images"><button type="button" data-v="no" aria-pressed="true" data-t="refNo">No, thanks</button><button type="button" data-v="yes" aria-pressed="false" data-t="refYes">Yes, I want to add reference images</button></div><div class="refbox" id="refBox" hidden><div class="refexl" data-t="refExLbl"></div><div class="refexs"><div class="refex"><div class="refexi img"><img src="img/ref-dog.jpg" alt="" loading="lazy"></div><span data-t="exDog"></span></div><div class="refex"><div class="refexi img"><img src="img/ref-house.jpg" alt="" loading="lazy"></div><span data-t="exHouse"></span></div><div class="refex"><div class="refexi img"><img src="img/ref-school.jpg" alt="" loading="lazy"></div><span data-t="exSchool"></span></div></div><div class="refhead"><div><label class="f" data-t="refQ">Reference images for the video (optional, up to 3)</label><p class="hint" data-t="refH"></p></div></div><div id="refSlots"></div></div><label class="longopt"><input type="checkbox" id="longVid"><span><b data-t="longQ">Make it longer than one minute (full video)</b><small data-t="longH">Tick this for an extended, full-length video.</small></span></label></div>
+        <p class="err" id="e-deliver"></p>
+      </section>
+
+      <section class="step" id="s6">
+        <header><div class="num">6</div><div><h2 data-t="s6">Your details</h2><p class="hint" data-t="s6h">So we can send you the finished video.</p></div></header>
+        <div class="row2">
+          <div><label class="f" for="yourName" data-t="yourName">Your name</label><input class="in" id="yourName" autocomplete="name"></div>
+          <div><label class="f" for="email" data-t="email">Email</label><input class="in" id="email" type="email" autocomplete="email" dir="ltr"></div>
+        </div>
+        <label class="f" for="wa" data-t="wa">WhatsApp number (optional)</label>
+        <input class="in" id="wa" type="tel" autocomplete="tel" dir="ltr" placeholder="+20 …">
+        <label class="f pick" data-t="replyQ">How would you like us to reply?</label>
+        <div class="seg" role="group" id="replySeg" aria-label="Reply channel">
+          <button type="button" data-v="whatsapp" aria-pressed="false" data-t="viaWa">WhatsApp</button>
+          <button type="button" data-v="email" aria-pressed="true" data-t="viaEmail">Email</button>
+        </div>
+        <p class="err" id="e-you"></p>
+      </section>
+
+      <div class="disc" role="note"><b aria-hidden="true">ⓘ</b><p data-t="disc">Down payment note</p></div>
+      <button class="submit" type="submit" id="submitBtn"><span data-t="submit">Send my request</span> <span aria-hidden="true">✦</span></button>
+      <p class="hint" style="margin-top:10px" data-t="submitNote">We review every request personally and reply the way you choose.</p>
+    </form>
+
+    <div class="pbar" id="pbar" aria-live="polite"></div>
+    <aside class="summary" id="summary" aria-live="polite">
+      <h3 data-t="sum">Your order</h3>
+      <dl id="sumList"></dl>
+      <div class="price" id="priceBox"></div>
+    </aside>
+  </main>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:500;transition:all .15s;color:var(--text)}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1a05;font-weight:700}
+.warn{display:flex;gap:12px;margin-top:12px;background:rgba(255,106,92,.1);border:1px solid rgba(255,106,92,.5);border-radius:14px;padding:12px 14px}
+.warn b{color:var(--coral);font-size:1.2rem}
+.warn p{margin:0 0 6px;font-size:.93rem}.warn p:last-child{margin:0;color:var(--muted)}
+.drop{position:relative;border:2px dashed var(--line);border-radius:18px;aspect-ratio:1/1;display:grid;place-items:center;text-align:center;background:var(--ink);cursor:pointer;overflow:hidden;transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--gold)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .ph{padding:16px;color:var(--muted);font-size:.92rem}
+.drop .ph b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:4px}
+.drop .ic{font-size:1.9rem;display:block;margin-bottom:6px}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .rm{position:absolute;top:8px;inset-inline-end:8px;z-index:2;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;width:30px;height:30px;cursor:pointer}
+.refbox{margin-top:20px;padding:16px;border-radius:18px;background:linear-gradient(145deg,rgba(245,196,81,.08),rgba(255,255,255,.03));border:1px solid rgba(245,196,81,.25)}
+.refexl{font-weight:700;font-size:.85rem;color:#f5c451;text-align:center;margin-bottom:8px}.refexi.img{padding:0;overflow:hidden}.refexi.img img{width:100%;height:100%;object-fit:cover;display:block}.refexs{display:flex;gap:10px;justify-content:center;margin-bottom:14px}.refex{flex:1;max-width:110px;text-align:center;font-size:.78rem;color:var(--muted,#aab)}.refexi{height:86px;border-radius:14px;display:grid;place-items:center;color:#f5c451;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.3);margin-bottom:5px}
+.refhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.refbadge{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#f5c451;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.35)}
+.refhead .f{margin:0 0 2px}.refhead .hint{margin:0}
+.refrow{position:relative;display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px;margin-bottom:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.refnum{position:absolute;top:-9px;inset-inline-start:12px;width:24px;height:24px;border-radius:50%;background:#f5c451;color:#1a1530;font-weight:800;font-size:.8rem;display:grid;place-items:center;z-index:2}
+.refdrop{min-height:110px;height:110px;border:2px dashed rgba(245,196,81,.5);border-radius:12px}.refdrop .ph{display:flex;flex-direction:column;align-items:center;gap:4px;color:#f5c451}.refdrop .ph b{font-size:.78rem;color:var(--muted,#aab)}
+.refdrop img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.slotLabel{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.submit{width:100%;border:0;cursor:pointer;padding:18px;border-radius:16px;font-weight:800;font-size:1.1rem;color:#2a1305;background:linear-gradient(135deg,var(--gold),var(--coral));box-shadow:0 14px 34px rgba(255,106,92,.28);transition:transform .2s}
+.submit:hover{transform:translateY(-2px)}
+.submit:disabled{opacity:.6;cursor:wait}
+.summary{position:sticky;top:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:22px}
+.summary h3{font-size:1.25rem;margin-bottom:10px}
+.summary dl{margin:0}
+.summary .r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0;font-weight:700;text-align:end;max-width:60%;overflow-wrap:anywhere}
+.payBox{margin-top:16px}
+.pay{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;text-align:center;background:var(--mint);color:#06281d;font-weight:800;padding:14px;border-radius:14px;transition:transform .2s}
+.pay:hover{transform:translateY(-2px)}
+@media (max-width:980px){.summary{position:static}}
+</style>
+
+<style>
+.done{position:fixed;inset:0;z-index:50;background:rgba(8,12,20,.88);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;overflow:auto}
+.done[hidden]{display:none}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:26px;max-width:480px;width:100%;padding:34px 28px;text-align:center}
+.card h2{font-size:1.9rem;margin:6px 0 10px}
+.card p{color:var(--muted)}
+.card .big{font-size:3rem}
+.card .btns{display:grid;gap:10px;margin-top:20px}
+.ghost{background:none;border:1.5px solid var(--line);padding:12px;border-radius:14px;cursor:pointer;font-weight:700}
+.demo{font-size:.8rem;margin-top:14px;color:var(--gold)}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;bottom:22px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;background:var(--panel2);border:1px solid var(--gold);padding:12px 18px;border-radius:12px;z-index:70}
+.toast[hidden]{display:none}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+  <footer data-t="foot">Made with love by Time Bridge · جسر الزمن</footer>
+</div>
+
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+@media (max-width:860px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+.vcard{position:relative;border:2px solid var(--line);background:var(--ink);border-radius:16px;padding:0;overflow:hidden;cursor:pointer;text-align:start;color:var(--text);transition:transform .2s,border-color .2s,box-shadow .2s}
+.vcard:hover{transform:translateY(-3px);border-color:var(--gold)}
+.vcard svg,.vcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.vcard .t{display:block;padding:9px 11px 12px}
+.vcard b{display:block;font-size:.93rem}
+.vcard small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35;margin-top:2px}
+.vcard video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}.vplay{position:absolute;top:8px;inset-inline-start:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:.8rem;padding-inline-start:2px}.vx{position:absolute;top:8px;inset-inline-start:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;font-size:.85rem;z-index:3}
+.vcard .ck{position:absolute;top:8px;inset-inline-end:8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1a05;font-weight:800;display:none;place-items:center}
+.vcard[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.28)}
+.vcard[aria-pressed=true] .ck{display:grid}
+.disc{display:flex;gap:12px;align-items:flex-start;background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.5);border-radius:14px;padding:12px 14px;margin:6px 0 14px}
+.disc b{color:var(--gold);font-size:1.15rem}
+.disc p{margin:0;font-size:.95rem}
+.price{margin-top:14px;background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px 14px 4px}
+.price .hl dd{color:var(--mint);font-size:1.1rem}
+.samp{display:inline-block;margin-top:8px;font-size:.72rem;font-weight:700;color:#2a1a05;background:var(--gold);padding:2px 9px;border-radius:999px}
+/* polish v3 */
+.drop{aspect-ratio:4/3;max-width:200px;margin-inline:auto;border-radius:16px}
+.drop .ic{font-size:1.4rem;margin-bottom:2px}.drop .ph{padding:10px;font-size:.82rem}.drop .ph b{font-size:.92rem}
+.slotLabel{text-align:center;font-size:.85rem;color:var(--muted)}
+#slots,.slots{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+#slots>*,.slots>*{flex:0 1 200px}
+.sample{margin-bottom:22px}
+.sample video{border-radius:16px}
+.phone .big{font-size:1.7rem}
+@media (max-width:820px){.hero{padding:10px 0 28px;gap:18px}.stage{aspect-ratio:16/7;max-width:300px}.phone{border-radius:22px;padding:12px}.phone .big{font-size:1.4rem;margin:4px 0}.phone .sub{font-size:.8rem}.bars{height:22px;margin-top:8px}.hero h1{font-size:2rem}.hero p{font-size:1rem;margin:12px 0 18px}.pills{margin-top:16px}}
+.card,.panel{transition:box-shadow .2s}
+
+.sbar{position:fixed;inset-inline:12px;bottom:16px;z-index:60;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:rgba(20,29,48,.97);border:1px solid var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.sbar[hidden]{display:none}
+.sbar button{flex:none;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;font-size:1rem;background:var(--gold);color:#2a1a05;font-weight:800}
+.sbar #sbClose{background:rgba(255,255,255,.1);color:var(--text);width:34px;height:34px}
+.sbmid{flex:1;min-width:0}.sbmid b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.sbmid input{width:100%;accent-color:var(--gold);height:14px}
+#sampBtn{display:none}
+@media (max-width:980px){.sbar{bottom:74px}}
+</style>
+<div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneT">
+  <div class="card">
+    <div class="big" aria-hidden="true">🎉</div>
+    <h2 id="doneT" data-t="doneT">Request received</h2>
+    <p id="doneP" data-t="doneP">Thank you! We have your details and will start once your down payment is confirmed.</p>
+    <p class="depAmt" id="depAmt"></p>
+    <div class="btns">
+      <a class="pay" id="payBtn2" href="#" target="_blank" rel="noopener"><span data-t="pay">Pay the down payment</span></a>
+      <button class="ghost paid" type="button" id="paidBtn" data-t="paidBtn">I have paid the down payment</button>
+      <p class="demo" id="paidMsg" hidden></p>
+      <button class="ghost" type="button" id="again" data-t="again">Make another request</button>
+    </div>
+    <p class="demo" id="demoNote" hidden></p>
+  </div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="faceModal" class="rstmodal" hidden><div class="rstbox" role="dialog" aria-modal="true"><img id="faceImg" alt="" style="max-width:100%;max-height:170px;border-radius:12px;margin-bottom:12px"><h3 data-t="faceT">No human face detected</h3><p data-t="faceP">We couldn't find a clear human face in this photo. For the best result, upload a clear front-facing photo of the person.</p><div class="rstact"><button type="button" id="faceRetry" data-t="faceRetry">Choose another photo</button><button type="button" id="faceOk" data-t="faceOk">Use it anyway</button></div></div></div>
+<div id="rstModal" class="rstmodal" hidden><div class="rstbox" role="dialog" aria-modal="true"><h3 data-t="rstT">Start over?</h3><p data-t="rstP">Everything you entered will be cleared and you'll return to the first page.</p><div class="rstact"><button type="button" id="rstNo" data-t="rstNo">Cancel</button><button type="button" id="rstYes" data-t="rstYes">Yes, start over</button></div></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+/* ========= SETTINGS: edit these two lines after deploying ========= */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbwLg16CFxgyh2lq4zOyOKN3fZdifCeokM4UBAOuDGCLYdvugbikvhmtcZxJJWD72guF/exec";     // Google Apps Script web-app URL that emails the request to the owner
+var PAYMOB_LINKS = {200:"https://paymob.link/gqc49",300:"https://paymob.link/wBsXv",400:"https://paymob.link/VjQkh"};   // Paymob link by total price
+var PAYMOB_URL = "";
+var DEPOSIT_LINK = "https://paymob.link/23Jvw";   // down-payment link shown after the request is submitted
+var PRICING = {currency:{en:"EGP",ar:"ج.م"}, song:200, video:300, videoLong:400, down:100, sample:false}; // song only 200 / video+song (1 min) 300 / full video 400; downPct is still a placeholder // sample numbers: set real prices, then sample:false
+/* ================================================================== */
+
+var T = {
+ en:{sampPlay:"Listen to a sample in this style",sampSoon:"Sample coming soon",sampNote:"This is a sample with example names. Your song will be made with your names and occasion.",longQ:"Make it longer than one minute (full video)",longH:"Tick this for an extended, full-length video.",durOne:"1 minute",durLong:"Full video",sampleH:"A sample of our work",unmute:"🔊 Turn sound on",sampleP2:"An anniversary video made from a couple's story.",vstyleQ:"Choose the video style (made using the photos you upload)",disc:"To confirm you are serious and start work on your request, a down payment is required. The price depends on the options you choose.",total:"Estimated total",down:"Down payment due now",sampleP:"Sample prices (preview only)",eVstyle:"Please choose a video style.",brand:"Time Bridge",heroTitle:'A song and a video made <em>just for them</em>',heroSub:"Tell us who the moment is for. We turn your photos and your words into a personal song and a short video clip they will keep forever.",heroCta:"Start your order",pill1:"Birthdays",pill2:"Anniversaries",pill3:"Weddings",pill4:"Graduations",pill5:"And any occasion",demoTag:"Happy birthday",demoSub:"A song, a video, your story",
+  s1:"Who is the video for?",s1h:"Write the name exactly as you want it sung and shown.",one:"One person",two:"Two people",name1:"Name of the person",name2:"Name of the second person",namePh:"e.g. Sara",namePh2:"e.g. Omar",
+  s2:"Upload their photo",s2h:"A clear photo of the face works best. JPG or PNG.",photoWarn:"Important: upload the photo in the highest resolution you have (sharp, well-lit, face clearly visible) to get the best simulation. Low-quality or blurry photos give weaker results.",
+  s3:"What are we celebrating?",s3h:"Choose an occasion, or write your own.",occOther:"Your occasion",occPh:"e.g. New job, return from Hajj",notes:"Special comments you would like included in the video (optional)",notesPh:"Their age, a nickname, an inside joke, what they love, your message to them…",lyrQ:"Choose who writes the lyrics",lyrUs:"Write them for me",lyrOwn:"I'll write my own lyrics",faceT:"No human face detected",faceP:"We couldn't find a clear human face in this photo. For the best result, upload a clear front-facing photo of the person.",faceRetry:"Choose another photo",faceOk:"Use it anyway",rstBtn:"↺ Start over",rstT:"Start over?",rstP:"Everything you entered will be cleared and you'll return to the first page.",rstNo:"Cancel",rstYes:"Yes, start over",refUseQ:"Choose: add reference images to the video?",refNo:"No, thanks",refYes:"Yes, I want to add reference images",lyrPh:"Write your lyrics here…",
+  s4:"Do you want a song?",s4h:"Choose Yes or No. A personal song with their name in the lyrics.",yes:"Yes",no:"No",langQ:"Choose the song language",langEn:"English (recommended)",langAr:"Arabic",langEg:"Egyptian Arabic",styleQ:"Choose the music type",
+  s5:"Add a video clip?",s5h:"Choose Yes or No. A short cinematic clip built from their photo, with the song if you chose one.",
+  s6:"Your details",s6h:"So we can send you the finished video.",yourName:"Your name",email:"Email",wa:"WhatsApp number (optional)",waReq:"WhatsApp number",
+  replyQ:"Choose how we reply to you",viaWa:"WhatsApp",viaEmail:"Email",eWa:"Please enter your WhatsApp number so we can reply there.",submit:"Send my request",submitNote:"We review every request personally and reply the way you choose.",sum:"Your order",payHint:"Ready to go? Pay securely online with Paymob.",pay:"Pay the down payment",
+  doneT:"Request received",doneP:"Thank you! We have your details. Please pay the down payment with the button below, then tap \"I have paid\". We start once it is confirmed.",paidBtn:"I have paid the down payment",paidThanks:"Thank you! We will confirm your payment and start working.",depLbl:"Down payment due:",again:"Make another request",foot:"Made with love by Time Bridge · جسر الزمن",
+  ctrLbl:"How many occasion requests fulfilled",refQ:"Reference images for the video (optional, up to 3)",refH:"Add objects, places, pets or items you want to appear in the video. Give each one a name and a short description.",refName:"Name (e.g. My dog Max)",refDesc:"Describe it and how it appears",tRef:"Reference",refExLbl:"Examples of reference images",exDog:"My dog",exHouse:"My house",exSchool:"My school",refEx0:"e.g. My dog Max",refEx1:"e.g. My house",refEx2:"e.g. My school",tPhoto:"Photo of",tDrop:"Tap or drop a photo",tChange:"Remove",
+  sFor:"For",sOcc:"Occasion",sSong:"Song",sVideo:"Video clip",sPhotos:"Photos",sBy:"From",none:"—",noSong:"No song",noVideo:"No video",
+  eName:"Please write the name.",ePhoto:"Please upload a photo for each person.",eOcc:"Please choose an occasion.",eStyle:"Please choose a music style.",eDel:"Choose at least a song or a video clip.",eYou:"Please add your name and a valid email.",
+  sending:"Sending…",failed:"Could not send. Please check your connection and try again.",noPay:"The payment link has not been added yet.",demo:"Preview mode: nothing was sent. Set ENDPOINT to go live."},
+ ar:{sampPlay:"استمع إلى عينة بهذا النمط",sampSoon:"العينة قريباً",sampNote:"هذه عينة بأسماء تجريبية. أغنيتك ستُصنع بأسماءك ومناسبتك.",longQ:"اجعله أطول من دقيقة (فيديو كامل)",longH:"اختر هذا للحصول على فيديو كامل أطول.",durOne:"دقيقة",durLong:"فيديو كامل",sampleH:"نموذج من أعمالنا",unmute:"🔊 تشغيل الصوت",sampleP2:"فيديو ذكرى سنوية مصنوع من حكاية زوجين.",vstyleQ:"اختر شكل الفيديو (باستخدام الصور التي ترفقها)",disc:"لتأكيد الجدية وبدء العمل على طلبك، يلزم دفع عربون مقدم. ويُحدَّد السعر حسب الخيارات التي تختارها.",total:"الإجمالي التقديري",down:"العربون المطلوب الآن",sampleP:"أسعار تجريبية (للمعاينة فقط)",eVstyle:"من فضلك اختر شكل الفيديو.",brand:"جسر الزمن",heroTitle:'أغنية وفيديو مصنوعان <em>خصيصاً لهم</em>',heroSub:"قل لنا لمن هذه اللحظة. نحوّل صورك وكلماتك إلى أغنية شخصية وفيديو قصير يحتفظون به للأبد.",heroCta:"ابدأ طلبك",pill1:"أعياد الميلاد",pill2:"الذكرى السنوية",pill3:"الأفراح",pill4:"التخرج",pill5:"وأي مناسبة",demoTag:"عيد ميلاد سعيد",demoSub:"أغنية وفيديو وحكايتك",
+  s1:"لمن هذا الفيديو؟",s1h:"اكتب الاسم كما تريده أن يُغنّى ويظهر.",one:"شخص واحد",two:"شخصان",name1:"اسم الشخص",name2:"اسم الشخص الثاني",namePh:"مثال: سارة",namePh2:"مثال: عمر",
+  s2:"ارفع صورته",s2h:"الصورة الواضحة للوجه تعطي أفضل نتيجة. JPG أو PNG.",photoWarn:"تنبيه مهم: ارفع الصورة بأعلى دقة (Resolution) متاحة لديك، واضحة ومضاءة جيداً ويظهر الوجه بوضوح، للحصول على أفضل محاكاة. الصور منخفضة الجودة أو غير الواضحة تعطي نتيجة أضعف.",
+  s3:"ما المناسبة؟",s3h:"اختر مناسبة أو اكتب مناسبتك.",occOther:"مناسبتك",occPh:"مثال: وظيفة جديدة، العودة من الحج",notes:"أي تعليقات خاصة تحب إضافتها في الفيديو (اختياري)",notesPh:"عمره، لقبه، نكتة بينكما، ما يحبه، رسالتك له…",lyrQ:"اختر من يكتب كلمات الأغنية",lyrUs:"اكتبوها لي",lyrOwn:"سأكتب الكلمات بنفسي",faceT:"لم يتم اكتشاف وجه بشري",faceP:"لم نجد وجهاً بشرياً واضحاً في هذه الصورة. للحصول على أفضل نتيجة، ارفع صورة أمامية واضحة للشخص.",faceRetry:"اختيار صورة أخرى",faceOk:"استخدامها رغم ذلك",rstBtn:"↺ ابدأ من جديد",rstT:"البدء من جديد؟",rstP:"سيتم مسح كل ما أدخلته والعودة إلى الصفحة الأولى.",rstNo:"إلغاء",rstYes:"نعم، ابدأ من جديد",refUseQ:"اختر: هل تريد إضافة صور مرجعية للفيديو؟",refNo:"لا، شكراً",refYes:"نعم، أريد إضافة صور مرجعية",lyrPh:"اكتب كلمات الأغنية هنا…",
+  s4:"هل تريد أغنية؟",s4h:"اختر نعم أو لا. أغنية شخصية يظهر اسمه في كلماتها.",yes:"نعم",no:"لا",langQ:"اختر لغة الأغنية",langEn:"الإنجليزية (موصى بها)",langAr:"العربية",langEg:"العربية المصرية",styleQ:"اختر نوع الموسيقى",
+  s5:"هل تريد مقطع فيديو؟",s5h:"اختر نعم أو لا. مقطع سينمائي قصير من صورته، مع الأغنية إن اخترتها.",
+  s6:"بياناتك",s6h:"لنرسل لك الفيديو الجاهز.",yourName:"اسمك",email:"البريد الإلكتروني",wa:"رقم واتساب (اختياري)",waReq:"رقم واتساب",
+  replyQ:"اختر طريقة الرد عليك",viaWa:"واتساب",viaEmail:"البريد الإلكتروني",eWa:"من فضلك اكتب رقم واتساب لنرد عليك عليه.",submit:"أرسل طلبي",submitNote:"نراجع كل طلب بنفسنا ونرد عليك بالطريقة التي تختارها.",sum:"طلبك",payHint:"جاهز؟ ادفع بأمان عبر باي موب.",pay:"ادفع العربون",
+  doneT:"تم استلام طلبك",doneP:"شكراً لك! وصلتنا بياناتك. من فضلك ادفع العربون بالزر أدناه ثم اضغط «دفعت العربون». سنبدأ العمل بعد تأكيده.",paidBtn:"دفعت العربون",paidThanks:"شكراً لك! سنتأكد من الدفع ونبدأ العمل.",depLbl:"العربون المطلوب:",again:"طلب جديد",foot:"صُنع بحب من جسر الزمن · Time Bridge",
+  ctrLbl:"عدد طلبات المناسبات التي تم تنفيذها",refQ:"صور مرجعية للفيديو (اختياري، حتى 3 صور)",refH:"أضف أشياء أو أماكن أو حيوانات أليفة تريد ظهورها في الفيديو، وأعطِ كل صورة اسماً ووصفاً قصيراً.",refName:"الاسم (مثال: كلبي ماكس)",refDesc:"الوصف وكيف تظهر في الفيديو",tRef:"مرجع",refExLbl:"أمثلة على الصور المرجعية",exDog:"كلبي",exHouse:"بيتي",exSchool:"مدرستي",refEx0:"مثال: كلبي ماكس",refEx1:"مثال: بيتي",refEx2:"مثال: مدرستي",tPhoto:"صورة",tDrop:"اضغط أو اسحب صورة",tChange:"حذف",
+  sFor:"إلى",sOcc:"المناسبة",sSong:"الأغنية",sVideo:"مقطع الفيديو",sPhotos:"الصور",sBy:"من",none:"—",noSong:"بدون أغنية",noVideo:"بدون فيديو",
+  eName:"من فضلك اكتب الاسم.",ePhoto:"من فضلك ارفع صورة لكل شخص.",eOcc:"من فضلك اختر المناسبة.",eStyle:"من فضلك اختر نوع الموسيقى.",eDel:"اختر أغنية أو مقطع فيديو على الأقل.",eYou:"من فضلك اكتب اسمك وبريداً صحيحاً.",
+  sending:"جارٍ الإرسال…",failed:"تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى.",noPay:"لم يتم إضافة رابط الدفع بعد.",demo:"وضع المعاينة: لم يُرسل شيء. اضبط ENDPOINT للتشغيل الفعلي."}
+};
+var OCC=[["Birthday","عيد ميلاد"],["Anniversary","ذكرى سنوية"],["Wedding","زفاف"],["Engagement","خطوبة"],["Graduation","تخرج"],["New baby","مولود جديد"],["Mother's Day","عيد الأم"],["Father's Day","عيد الأب"],["Eid","عيد"],["Ramadan","رمضان"],["Get well soon","الشفاء العاجل"],["Congratulations","تهنئة"],["Retirement","تقاعد"],["Thank you","شكراً"],["Other","أخرى"]];
+var STY=[["Shaabi","شعبي"],["Mahraganat","مهرجانات"],["Arabic pop","بوب عربي"],["Khaleeji","خليجي"],["Tarab / classic Arabic","طرب كلاسيكي"],["Oriental / Sharqi","شرقي"],["Zaffa (wedding)","زفة"],["Sufi / spiritual","صوفي"],["Nasheed (vocals only)","أنشودة"],["Pop","بوب"],["Acoustic","أكوستيك"],["Piano ballad","بالاد بيانو"],["R&B","آر أند بي"],["Hip-hop / Rap","هيب هوب"],["EDM / Dance","دانس"],["Rock","روك"],["Jazz","جاز"],["Latin","لاتيني"],["Reggae","ريغي"],["Country","كانتري"],["Orchestral / cinematic","أوركسترا سينمائي"],["Lo-fi chill","لو فاي هادئ"]];
+
+var VST=[
+["Realistic cinematic","واقعي سينمائي","Film look, lifelike feel","إحساس الأفلام وملامح واقعية"],
+["3D animation","رسوم ثلاثية الأبعاد","Glossy, friendly characters","شخصيات لامعة ودودة"],
+["2D cartoon","كرتون ثنائي الأبعاد","Bold colours, flat shapes","ألوان جريئة وأشكال مسطحة"],
+["Anime","أنمي","Dramatic skies and emotion","سماء درامية ومشاعر"],
+["Watercolor storybook","كتاب قصص مائي","Soft painted pages","صفحات مرسومة ناعمة"],
+["Vintage retro film","فيلم قديم ريترو","Warm old-film nostalgia","حنين دافئ لأفلام زمان"],
+["Royal Arabian gold","ملكي عربي ذهبي","Domes, lanterns, golden night","قباب وفوانيس وليل ذهبي"],
+["Neon party","نيون حفلات","Lights and dance-floor energy","أضواء وطاقة حفلة"]];
+function art(i){
+  var u=i, F=function(a){return a.join("")};
+  var eyes=function(f){return F([88,112].map(f))};
+  function real(){ // lifelike portrait, shared by realistic / retro / royal / neon
+    return F([
+    '<defs><radialGradient id="sk',u,'" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f6cfac"/><stop offset=".7" stop-color="#d9a07a"/><stop offset="1" stop-color="#b87a55"/></radialGradient>',
+    '<linearGradient id="sh',u,'" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0c05" stop-opacity=".5"/></linearGradient></defs>',
+    '<ellipse cx="100" cy="114" rx="22" ry="8" fill="#000" opacity=".3"/>',
+    '<path d="M26 150Q32 120 72 112L100 128 128 112Q168 120 174 150Z" fill="#141c29"/><path d="M86 113L100 134 114 113 106 111H94Z" fill="#f2ede6"/>',
+    '<rect x="88" y="98" width="24" height="22" rx="8" fill="url(#sk',u,')"/><rect x="88" y="98" width="24" height="22" rx="8" fill="url(#sh',u,')"/>',
+    '<ellipse cx="71" cy="80" rx="4.5" ry="7" fill="#cf9570"/><ellipse cx="129" cy="80" rx="4.5" ry="7" fill="#b9815d"/>',
+    '<ellipse cx="100" cy="78" rx="29" ry="35" fill="url(#sk',u,')"/><ellipse cx="100" cy="78" rx="29" ry="35" fill="url(#sh',u,')"/>',
+    '<path d="M69 76Q63 36 100 35Q139 37 131 76Q128 56 108 51Q86 49 76 60Q72 66 69 76Z" fill="#2a1a10"/><path d="M82 46Q100 39 118 46" stroke="#7a5538" stroke-width="2" fill="none" opacity=".7"/>',
+    '<path d="M80 69Q88 65 96 68M104 68Q112 65 120 69" stroke="#2a1a10" stroke-width="2.7" fill="none" stroke-linecap="round"/>',
+    eyes(function(x){return '<ellipse cx="'+x+'" cy="78" rx="7" ry="3.8" fill="#f6f1ea"/><circle cx="'+x+'" cy="78" r="3.2" fill="#5a3a24"/><circle cx="'+x+'" cy="78" r="1.5" fill="#120a06"/><circle cx="'+(x+1)+'" cy="77" r=".9" fill="#fff"/><path d="M'+(x-7)+' 78Q'+x+' 72 '+(x+7)+' 78" stroke="#1d120c" stroke-width="1.6" fill="none"/>'}),
+    '<path d="M100 79L97 92Q100 95 103 92" stroke="#a8694a" stroke-width="1.3" fill="none" opacity=".8"/>',
+    '<path d="M91 102Q100 108 109 102Q100 105 91 102Z" fill="#b5605a"/><path d="M91 102Q100 100 109 102" stroke="#8c3f3a" stroke-width="1" fill="none"/>',
+    '<path d="M129 60Q135 80 126 102" stroke="#ffb066" stroke-width="1.8" fill="none" opacity=".75"/>'
+    ]);
+  }
+  var b="",k;
+  var svg=function(x){return '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+x+'</svg>'};
+  if(i===0){ // realistic cinematic
+    b=F(['<defs><linearGradient id="bg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c3040"/><stop offset=".6" stop-color="#1b2a30"/><stop offset="1" stop-color="#8a4a22"/></linearGradient></defs><rect width="200" height="150" fill="url(#bg0)"/>',
+     '<circle cx="28" cy="40" r="14" fill="#5fd0e8" opacity=".25"/><circle cx="170" cy="48" r="20" fill="#ffa24a" opacity=".3"/><circle cx="150" cy="104" r="10" fill="#ffd08a" opacity=".3"/>',
+     real(),'<rect width="200" height="12" fill="#000"/><rect y="138" width="200" height="12" fill="#000"/>']);
+  }
+  if(i===1){ // 3D animation
+    b=F(['<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58c8ff"/><stop offset="1" stop-color="#d8f6ff"/></linearGradient><radialGradient id="sk1" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe6cb"/><stop offset="1" stop-color="#ffae75"/></radialGradient></defs>',
+     '<rect width="200" height="150" fill="url(#bg1)"/><circle cx="30" cy="34" r="10" fill="#fff" opacity=".75"/><circle cx="170" cy="28" r="7" fill="#fff" opacity=".75"/><ellipse cx="100" cy="150" rx="130" ry="26" fill="#7fe08f"/>',
+     '<path d="M34 150Q40 118 76 112L124 112Q160 118 166 150Z" fill="#ff8a3d"/><path d="M60 128Q80 118 100 122" stroke="#fff" stroke-width="3" opacity=".3" fill="none"/>',
+     '<rect x="88" y="98" width="24" height="20" rx="9" fill="#f29c63"/>',
+     '<ellipse cx="100" cy="76" rx="35" ry="36" fill="url(#sk1)"/>',
+     '<path d="M64 72Q58 30 100 30Q142 30 136 72Q130 50 100 48Q72 50 64 72Z" fill="#3b2418"/><ellipse cx="86" cy="40" rx="12" ry="4" fill="#fff" opacity=".25" transform="rotate(-18 86 40)"/>',
+     eyes(function(x){x=x-1+(x>100?2:0);return '<circle cx="'+x+'" cy="78" r="8.4" fill="#fff"/><circle cx="'+x+'" cy="79" r="5.4" fill="#3d2a1c"/><circle cx="'+x+'" cy="79" r="2.8" fill="#0f0905"/><circle cx="'+(x+2)+'" cy="76.5" r="2.2" fill="#fff"/><circle cx="'+(x-2)+'" cy="82" r="1.1" fill="#fff"/>'}),
+     '<path d="M78 66Q86 62 94 65M106 65Q114 62 122 66" stroke="#3b2418" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+     '<ellipse cx="76" cy="92" rx="7" ry="4.5" fill="#ff7a7a" opacity=".45"/><ellipse cx="124" cy="92" rx="7" ry="4.5" fill="#ff7a7a" opacity=".45"/>',
+     '<path d="M89 95Q100 108 111 95Z" fill="#8a2f2f"/><path d="M92 99Q100 103 108 99" stroke="#fff" stroke-width="2" fill="none"/>',
+     '<ellipse cx="86" cy="58" rx="9" ry="4" fill="#fff" opacity=".28" transform="rotate(-20 86 58)"/>']);
+  }
+  if(i===2){ // 2D cartoon
+    var o='stroke="#1b1b2a" stroke-width="3" stroke-linejoin="round"';
+    b=F(['<rect width="200" height="150" fill="#9be7ff"/><circle cx="162" cy="34" r="17" fill="#ffd23f" ',o,'/><path d="M0 128Q50 98 110 122T200 112V150H0Z" fill="#3bb273" ',o,'/>',
+     '<path d="M36 150Q42 118 76 112L124 112Q158 118 164 150Z" fill="#ff5d73" ',o,'/><rect x="88" y="98" width="24" height="18" rx="6" fill="#ff9d80" ',o,'/>',
+     '<ellipse cx="100" cy="76" rx="32" ry="34" fill="#ffb59a" ',o,'/>',
+     '<path d="M68 70Q64 36 100 36Q136 36 132 70Q120 52 100 56Q82 52 68 70Z" fill="#7a3a12" ',o,'/>',
+     '<circle cx="88" cy="80" r="3.6" fill="#1b1b2a"/><circle cx="112" cy="80" r="3.6" fill="#1b1b2a"/><path d="M80 70H94M106 70H120" stroke="#1b1b2a" stroke-width="3" stroke-linecap="round"/>',
+     '<path d="M86 94Q100 108 114 94" stroke="#1b1b2a" stroke-width="3.2" fill="#fff" stroke-linejoin="round"/><circle cx="76" cy="90" r="5" fill="#ff7a8a" opacity=".7"/><circle cx="124" cy="90" r="5" fill="#ff7a8a" opacity=".7"/>']);
+  }
+  if(i===3){ // anime
+    b=F(['<defs><linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ac1"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#1b1f4d"/></linearGradient><linearGradient id="ir3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a6b"/><stop offset="1" stop-color="#9a7bff"/></linearGradient></defs>',
+     '<rect width="200" height="150" fill="url(#bg3)"/><circle cx="150" cy="56" r="34" fill="#fff3d6" opacity=".9"/><path d="M0 40h60M10 56h40M150 120h50M170 134h30" stroke="#fff" stroke-width="2.5" opacity=".35"/>',
+     '<path d="M64 84Q54 34 100 28Q146 34 136 84Q132 60 100 48Q68 60 64 84Z" fill="#232a6b"/>',
+     '<path d="M34 150Q40 120 74 114L126 114Q160 120 166 150Z" fill="#1d2150"/><path d="M84 114L100 134 116 114Z" fill="#fff"/><rect x="91" y="100" width="18" height="16" fill="#f3cdb8"/>',
+     '<path d="M72 68Q72 40 100 40Q128 40 128 68Q128 90 108 106Q100 112 92 106Q72 90 72 68Z" fill="#ffe3d3"/>',
+     '<path d="M68 70Q72 44 100 42Q128 44 132 70Q122 56 108 62Q100 50 92 62Q78 56 68 70Z" fill="#232a6b"/><path d="M86 46Q100 40 114 46" stroke="#6b78ff" stroke-width="2" fill="none" opacity=".8"/>',
+     eyes(function(x){return '<ellipse cx="'+x+'" cy="80" rx="6.6" ry="8.6" fill="url(#ir3)"/><ellipse cx="'+x+'" cy="81" rx="3" ry="5" fill="#120a30"/><circle cx="'+(x-2)+'" cy="77" r="2.4" fill="#fff"/><circle cx="'+(x+2)+'" cy="85" r="1.2" fill="#fff"/><path d="M'+(x-7.5)+' 76Q'+x+' 69 '+(x+7.5)+' 76" stroke="#1a1230" stroke-width="2.3" fill="none" stroke-linecap="round"/>'}),
+     '<path d="M80 68Q88 65 95 67M105 67Q112 65 120 68" stroke="#232a6b" stroke-width="1.6" fill="none"/><circle cx="100" cy="92" r=".9" fill="#e0a894"/><path d="M95 99Q100 102 105 99" stroke="#c9707a" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+     '<ellipse cx="82" cy="92" rx="5" ry="2.6" fill="#ff9aa8" opacity=".5"/><ellipse cx="118" cy="92" rx="5" ry="2.6" fill="#ff9aa8" opacity=".5"/>']);
+    for(k=0;k<9;k++)b+='<ellipse cx="'+(12+k*22)+'" cy="'+(14+(k*39)%110)+'" rx="4" ry="2.4" fill="#ffd1e3" transform="rotate('+(k*30)+' '+(12+k*22)+' '+(14+(k*39)%110)+')"/>';
+  }
+  if(i===4){ // watercolor
+    b=F(['<defs><filter id="wc4"><feGaussianBlur stdDeviation=".7"/></filter></defs><rect width="200" height="150" fill="#fbf3e6"/>',
+     '<g filter="url(#wc4)"><circle cx="50" cy="56" r="44" fill="#ffb3c1" opacity=".5"/><circle cx="150" cy="70" r="48" fill="#a5d8ff" opacity=".55"/><circle cx="100" cy="30" r="28" fill="#ffe08a" opacity=".55"/>',
+     '<path d="M30 150Q38 120 76 114L124 114Q164 120 172 150Z" fill="#7aa7d9" opacity=".85"/><path d="M40 150Q50 126 84 118" stroke="#fff" stroke-width="4" opacity=".3" fill="none"/>',
+     '<rect x="89" y="100" width="22" height="18" rx="8" fill="#f2bfa4" opacity=".9"/>',
+     '<ellipse cx="100" cy="78" rx="30" ry="34" fill="#f7cdb5" opacity=".95"/><ellipse cx="94" cy="74" rx="22" ry="26" fill="#fde0cf" opacity=".6"/>',
+     '<path d="M67 76Q60 34 100 33Q142 35 133 76Q128 54 100 50Q76 52 67 76Z" fill="#9a6a45" opacity=".8"/><path d="M72 70Q70 42 102 40" stroke="#6e4528" stroke-width="3" opacity=".35" fill="none"/>',
+     '<ellipse cx="86" cy="94" rx="8" ry="5" fill="#ff9aa8" opacity=".5"/><ellipse cx="114" cy="94" rx="8" ry="5" fill="#ff9aa8" opacity=".5"/></g>',
+     '<ellipse cx="88" cy="79" rx="2.6" ry="3.4" fill="#4a3226"/><ellipse cx="112" cy="79" rx="2.6" ry="3.4" fill="#4a3226"/><path d="M80 70Q88 67 95 69M105 69Q112 67 120 70" stroke="#6e4528" stroke-width="1.6" fill="none" opacity=".8"/><path d="M92 100Q100 106 108 100" stroke="#c4605f" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+     '<circle cx="22" cy="120" r="3" fill="#ff8fa3" opacity=".7"/><circle cx="178" cy="22" r="4" fill="#7fb8ff" opacity=".7"/><circle cx="30" cy="24" r="2.4" fill="#ffd166" opacity=".8"/>']);
+  }
+  if(i===5){ // vintage retro film
+    b=F(['<defs><filter id="sp5"><feColorMatrix type="matrix" values="0.393 0.769 0.189 0 0 0.349 0.686 0.168 0 0 0.272 0.534 0.131 0 0 0 0 0 1 0"/></filter><radialGradient id="vg5" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0d03" stop-opacity=".8"/></radialGradient></defs>',
+     '<g filter="url(#sp5)"><rect width="200" height="150" fill="#cfc0a5"/><circle cx="150" cy="44" r="22" fill="#fff6e0" opacity=".8"/>',real(),'</g>',
+     '<rect width="200" height="150" fill="url(#vg5)"/>']);
+    for(k=0;k<8;k++)b+='<rect x="3" y="'+(8+k*18)+'" width="8" height="10" rx="2" fill="#140a03"/><rect x="189" y="'+(8+k*18)+'" width="8" height="10" rx="2" fill="#140a03"/>';
+  }
+  if(i===6){ // royal Arabian gold
+    b=F(['<defs><linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090d2b"/><stop offset="1" stop-color="#2a2a7a"/></linearGradient></defs><rect width="200" height="150" fill="url(#bg6)"/>',
+     '<circle cx="30" cy="30" r="14" fill="#f5c84b"/><circle cx="36" cy="26" r="12" fill="#10154a"/>']);
+    for(k=0;k<14;k++)b+='<circle cx="'+(60+k*10)+'" cy="'+(8+(k*29)%50)+'" r="1.2" fill="#fff" opacity=".8"/>';
+    b+=F(['<path d="M10 150V104Q10 70 50 66Q90 70 90 104V150Z" fill="#c99a2e" opacity=".55"/><path d="M110 150V96Q110 62 150 58Q190 62 190 96V150Z" fill="#c99a2e" opacity=".45"/>',
+     real(),
+     '<path d="M68 56L72 36 88 48 100 28 112 48 128 36 132 56Q100 46 68 56Z" fill="#f5c84b" stroke="#a87a1a" stroke-width="1.2"/><circle cx="100" cy="40" r="3.4" fill="#e23b5a"/><rect x="68" y="53" width="64" height="6" rx="3" fill="#e0b040"/>',
+     '<path d="M72 118Q100 140 128 118" stroke="#f5c84b" stroke-width="3.5" fill="none"/><circle cx="100" cy="132" r="4" fill="#f5c84b"/>']);
+  }
+  if(i===7){ // neon party
+    b=F(['<defs><linearGradient id="nl7" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff3ec9"/><stop offset=".5" stop-color="#7a5cff" stop-opacity=".3"/><stop offset="1" stop-color="#2ef2ff"/></linearGradient><filter id="gl7"><feGaussianBlur stdDeviation="2.2"/></filter></defs>',
+     '<rect width="200" height="150" fill="#0c0518"/><path d="M0 150L70 108M200 150L130 108M100 150V108M30 150L85 108M170 150L115 108" stroke="#ff3ec9" stroke-width="1.4" opacity=".6"/><path d="M50 108h100M30 124h140M10 140h180" stroke="#2ef2ff" stroke-width="1.4" opacity=".6"/>',
+     '<ellipse cx="100" cy="76" rx="38" ry="46" fill="none" stroke="url(#nl7)" stroke-width="3" filter="url(#gl7)"/>',
+     real(),'<rect width="100" height="150" fill="#ff3ec9" opacity=".28" style="mix-blend-mode:screen"/><rect x="100" width="100" height="150" fill="#2ef2ff" opacity=".28" style="mix-blend-mode:screen"/>']);
+    for(k=0;k<16;k++)b+='<rect x="'+(6+k*12)+'" y="'+(6+(k*41)%50)+'" width="4" height="2.4" fill="'+["#ff3ec9","#2ef2ff","#ffe24a"][k%3]+'" transform="rotate('+(k*25)+' '+(6+k*12)+' '+(6+(k*41)%50)+')"/>';
+  }
+  return svg(b);
+}
+function buildStyles(){
+  var box=$("vstyleGrid");box.innerHTML="";
+  VST.forEach(function(v,i){var bt=document.createElement("button");bt.type="button";bt.className="vcard";bt.setAttribute("aria-pressed",S.vstyle===i);
+    var media=(S.demo===i)?'<video src="demos/demo-'+i+'.mp4" poster="img/style'+i+'.jpg" autoplay loop playsinline controls controlsList="nodownload"></video><span class="vx" role="button" aria-label="close">✕</span>':'<img src="img/style'+i+'.jpg" alt="" loading="lazy" onerror="this.outerHTML=art('+i+')"><span class="vplay" aria-hidden="true">▶</span>';
+    bt.innerHTML=media+'<span class="ck" aria-hidden="true">✓</span><span class="t"><b>'+v[L==="ar"?1:0]+'</b><small>'+v[L==="ar"?3:2]+'</small></span>';
+    bt.onclick=function(e){if(e.target.closest&&e.target.closest("video"))return;if(e.target.className==="vx"){S.demo=null;buildStyles();return}S.vstyle=i;S.demo=i;try{closeSample()}catch(x){}buildStyles();summary()};box.appendChild(bt)});
+}
+
+var L="ar", S={refs:[null,null,null],lyr:"us",reply:"email",count:1,photos:[null,null],occ:null,style:null,vstyle:null,long:false,song:true,video:false,songLang:"en"};
+var $=function(i){return document.getElementById(i)};
+/* ---- music samples ----
+   SAMPLES maps "<lang>-<styleIndex>" to {src, lyrics}. Add an entry once its file exists in samples/. */
+var SAMPLES={"ar-0":{src:"samples/ar-0.mp3",lyrics:"يا محمود يا حبيبي، النهاردة عيد ميلادك يا غالي\nالحارة كلها بتغني والفرحة في كل مكان\nسنة حلوة يا جميل كل سنة وانت طيب\nارقص معانا وافرح دي ليلتك يا أسطى"},"ar-1":{src:"samples/ar-1.mp3",lyrics:"سلمى سلمى يا قمر، النهاردة عيد ميلادك يا أحلى بشر\nارفع الصوت وعلّي الصوت، الليلة دي ليلتك يا بنت\nكل سنة وانتي حلوة، وكل سنة وانتي معانا\nصقفوا لسلمى يا شباب، الفرحة جاية بالتمام"},"ar-2":{src:"samples/ar-2.mp3",lyrics:"ليلى يا ليلى يومك حلو\nالدنيا كلها بتضحك لك\nشمعة ونور وقلبي معاك\nكل سنة وأنتِ أحلى حبيبة\nارقصي معانا الليلة دي\nعيد ميلاد سعيد يا ليلى"},"ar-3":{src:"samples/ar-3.mp3",lyrics:"فيصل يا فيصل يا ربيع العمر اليوم يومك والفرح بالدار\nكل عام وأنت بخير الله يعطيك العمر الطويل\nالأهل حولك والحبايب كلهم\nسنة جديدة مليانة نور كل عام وأنت القمر"},"ar-4":{src:"samples/ar-4.mp3",lyrics:"يا سعيد يا سعيد يا قمر الليالي\nيومك عيد والسهر حلو بيك\nعمرك يطول ويزيد والأيام تحلالك\nكل سنة وأنت الغالي\nعيد ميلاد سعيد يا سعيد"},"ar-5":{src:"samples/ar-5.mp3",lyrics:"هالة يا هالة يا نور العيون\nيومك عيد والفرح في البيت\nابتسامتك تنور الدنيا\nكل سنة وأنتِ طيبة يا حبيبتي\nعيد ميلاد سعيد يا هالة"},"ar-6":{src:"samples/ar-6.mp3",lyrics:"كريم وحنا داخلين الفرح، الزغاريد علت والقلب انشرح\nصقفوا للعريس وللعروسة، يا رب تدوم المحبة\nمبروك يا كريم مبروك يا حنا، الله يتمم لكم الهنا\nألف مبروك وليلة عمرها"},"ar-7":{src:"samples/ar-7.mp3",lyrics:""},"ar-8":{src:"samples/ar-8.mp3",lyrics:""},"ar-9":{src:"samples/ar-9.mp3",lyrics:"رانيا يا رانيا اليوم يومك، الشموع بتنور حولك والفرحة معاك\nكل سنة وأنتِ بخير يا أجمل صديقة، الحلم قريب والدنيا حلوة\nغنّي معانا وارقصي، هابي بيرثداي يا رانيا"},"ar-10":{src:"samples/ar-10.mp3",lyrics:"نهى يا نهى النهاردة يومك والقلب فرحان بيك\nضحكتك نور بيضوي الدنيا كلها\nكل سنة وأنتِ طيبة والله يحفظك\nعيد ميلاد سعيد يا نهى"},"ar-11":{src:"samples/ar-11.mp3",lyrics:"علي ومنى عشر سنين والحب لسه باقي\nكل يوم بنحبك أكتر من اللي فات\nمنى وعلي بيت ودفا وحكاية حب بتكبر\nكل سنة واحنا مع بعض يا عمري"},"ar-12":{src:"samples/ar-12.mp3",lyrics:"يوسف ودينا سنة تانية من الحب والأمان\nإيدي في إيدك والدنيا بخير\nدينا ويوسف نجمتين في سما واحدة\nكل ذكرى زواج وأنتوا أحلى"},"ar-13":{src:"samples/ar-13.mp3",lyrics:""},"ar-14":{src:"samples/ar-14.mp3",lyrics:""},"ar-15":{src:"samples/ar-15.mp3",lyrics:""},"ar-16":{src:"samples/ar-16.mp3",lyrics:""},"ar-17":{src:"samples/ar-17.mp3",lyrics:""},"ar-18":{src:"samples/ar-18.mp3",lyrics:""},"ar-19":{src:"samples/ar-19.mp3",lyrics:""},"ar-20":{src:"samples/ar-20.mp3",lyrics:""},"ar-21":{src:"samples/ar-21.mp3",lyrics:""},"eg-0":{src:"samples/eg-0.mp3",lyrics:""},"eg-1":{src:"samples/eg-1.mp3",lyrics:""},"eg-2":{src:"samples/eg-2.mp3",lyrics:""},"eg-3":{src:"samples/eg-3.mp3",lyrics:""},"eg-4":{src:"samples/eg-4.mp3",lyrics:""},"eg-5":{src:"samples/eg-5.mp3",lyrics:""},"eg-6":{src:"samples/eg-6.mp3",lyrics:""},"eg-7":{src:"samples/eg-7.mp3",lyrics:""},"eg-8":{src:"samples/eg-8.mp3",lyrics:""},"eg-9":{src:"samples/eg-9.mp3",lyrics:""},"eg-10":{src:"samples/eg-10.mp3",lyrics:""},"eg-11":{src:"samples/eg-11.mp3",lyrics:""},"eg-12":{src:"samples/eg-12.mp3",lyrics:""},"eg-13":{src:"samples/eg-13.mp3",lyrics:""},"eg-14":{src:"samples/eg-14.mp3",lyrics:""},"eg-15":{src:"samples/eg-15.mp3",lyrics:""},"eg-16":{src:"samples/eg-16.mp3",lyrics:""},"eg-17":{src:"samples/eg-17.mp3",lyrics:""},"eg-18":{src:"samples/eg-18.mp3",lyrics:""},"eg-19":{src:"samples/eg-19.mp3",lyrics:""},"eg-20":{src:"samples/eg-20.mp3",lyrics:""},"eg-21":{src:"samples/eg-21.mp3",lyrics:""},"en-0":{src:"samples/en-0.mp3",lyrics:"Hey Ahmed, it's your day, let the whole street come out and play\nDrums are beating, hands up high, birthday fire in the sky\nAhmed, Ahmed, one more year, raise your glass and give a cheer\nDance with us until the sun, Ahmed, your night has just begun"},"en-1":{src:"samples/en-1.mp3",lyrics:"Nour, Nour, it's your night, turn the volume way up high\nBass is dropping, lights are bright, birthday queen of the night\nEverybody clap along, Nour, you're the birthday song\nOne more year and you shine, Nour, Nour, this night is mine"},"en-2":{src:"samples/en-2.mp3",lyrics:""},"en-3":{src:"samples/en-3.mp3",lyrics:"Khalid, Khalid, happy day, may your joy never fade away\nFamily around you, hearts so full, golden nights and stars so beautiful\nRaise your cup, the evening is yours, Khalid, Khalid, open the doors\nMany more years of laughter and light, happy birthday, shine so bright"},"en-4":{src:"samples/en-4.mp3",lyrics:""},"en-5":{src:"samples/en-5.mp3",lyrics:""},"en-6":{src:"samples/en-6.mp3",lyrics:"Omar and Salma, hand in hand, the happiest couple in the land\nClap your hands, the drums are loud, bride and groom walk through the crowd\nLove is calling, hear it ring, let the whole wide family sing\nOmar and Salma, always true, a thousand blessings follow you"},"en-7":{src:"samples/en-7.mp3",lyrics:""},"en-8":{src:"samples/en-8.mp3",lyrics:""},"en-9":{src:"samples/en-9.mp3",lyrics:"Happy birthday Sara, today is all for you\nCandles on the cake and all your dreams come true\nDance with us tonight, let the whole world sing\nHappy birthday Sara, you make everything shine"},"en-10":{src:"samples/en-10.mp3",lyrics:"Mariam, Mariam, here's your day, let the worries drift away\nGentle morning, golden light, everything is warm and bright\nThank you for the love you give, for the way you let us live\nHappy birthday, Mariam dear, may this be your best year"},"en-11":{src:"samples/en-11.mp3",lyrics:"Fifty years and still the same, Hassan, I would say your name\nLayla, in your eyes I found a home that holds me safe and sound\nThrough the storms and through the rain, we have walked and stayed the same\nFifty years of you and me, love is all we'll ever need"},"en-12":{src:"samples/en-12.mp3",lyrics:"Youssef and Dina, baby, one more year, you are the reason I'm still here\nHold me close, let the lights go low, every day with you is a gift I know\nDina, Youssef, you and me, written in the stars for eternity\nHappy anniversary, my love, you're all I'm dreaming of"},"en-13":{src:"samples/en-13.mp3",lyrics:"Zayn, it's your day, everybody celebrate\nCandles on the cake, the whole crew came late\nOne more year, you keep on rising\nRaise a cup, this night is the prize\nHappy birthday Zayn, say it loud"},"en-14":{src:"samples/en-14.mp3",lyrics:"Lina, Lina, lights go up, it's your birthday, fill my cup\nHands in the air, feel the beat, Lina, Lina, on your feet\nOne more year and we dance tonight, happy birthday Lina, shine so bright"},"en-15":{src:"samples/en-15.mp3",lyrics:"Adam, Adam, turn it up loud, it's your birthday, make us proud\nGuitars screaming, drums on fire, Adam, Adam, take it higher\nAnother year and you're still the one, happy birthday Adam, let's have some fun"},"en-16":{src:"samples/en-16.mp3",lyrics:"Nadia, Nadia, it's your night, candles glow in the lamplight\nPour the wine and sway with me, happy birthday, can't you see\nAnother year of grace and style, Nadia, Nadia, stay a while"},"en-17":{src:"samples/en-17.mp3",lyrics:"Carlos, Carlos, it's your day, come and dance the night away\nFeel the rhythm, clap your hands, happy birthday, Carlos, the party stands\nMuchos años, amigo mio, Carlos, Carlos, let the fiesta flow"},"en-18":{src:"samples/en-18.mp3",lyrics:"Jamal, Jamal, easy now, it's your birthday, take a bow\nSunshine rhythm, feel the groove, one more year and you still move\nEverything is gonna be alright, happy birthday Jamal, shine tonight"},"en-19":{src:"samples/en-19.mp3",lyrics:"Jake, Jake, down the dusty road, home is where the heart is, here's your birthday ode\nFriends around the fire, stars up high, one more year and the sky's your limit, oh my\nRaise your glass and sing along, happy birthday Jake, this one's your song"},"en-20":{src:"samples/en-20.mp3",lyrics:"Eleanor, Eleanor, the morning light is yours, a thousand stars have waited for this day\nHappy birthday, Eleanor, let the music carry you, love will find its way"},"en-21":{src:"samples/en-21.mp3",lyrics:"Maya, Maya, take it slow, it's your birthday, let it flow\nRainy window, warm tea, one more year and you're still free\nClose your eyes and make a wish, happy birthday Maya, soft as this"}};
+function sampleKey(){var k=S.songLang+"-"+S.style;if(S.songLang==="eg"&&!SAMPLES[k])k="ar-"+S.style;return k}
+function updateSample(){
+  var pn=$("sampPanel");if(!pn)return;var show=S.song&&S.style!==null;
+  if(!show){closeSample();pn.hidden=true;return}
+  var smp=SAMPLES[sampleKey()];pn.hidden=!(smp&&!barClosed);
+  if(smp){$("sampNote").textContent=tr("sampNote");$("sampLyr").hidden=true;$("sampLyr").textContent=""}
+}
+var barClosed=true,curKey="";
+function closeSample(){var a=$("sampAudio");a.pause();$("sbar").hidden=true;barClosed=true;$("sampPanel").hidden=true}
+function startSample(){
+  var smp=SAMPLES[sampleKey()],a=$("sampAudio");
+  if(!smp){closeSample();$("sampPanel").hidden=false;$("sampNote").textContent=tr("sampSoon");$("sampLyr").hidden=true;return}
+  barClosed=false;curKey=sampleKey();a.src=smp.src;a.currentTime=0;
+  var p=a.play();if(p&&p.catch)p.catch(function(){$("sbPlay").textContent="▶"});
+  $("sbPlay").textContent="⏸";$("sbTitle").textContent=(S.style!==null?STY[S.style][L==="ar"?1:0]:"")+" · "+(S.songLang==="en"?"English":S.songLang==="eg"?"العربية المصرية":"العربية");
+  $("sbar").hidden=false;updateSample();
+}
+$("sbPlay").onclick=function(){var a=$("sampAudio");if(a.paused){a.play();this.textContent="⏸"}else{a.pause();this.textContent="▶"}};
+$("sbClose").onclick=closeSample;
+$("sbSeek").oninput=function(){var a=$("sampAudio");if(a.duration)a.currentTime=a.duration*this.value/100};
+$("sampAudio").ontimeupdate=function(){var a=this;if(a.duration)$("sbSeek").value=a.currentTime/a.duration*100};
+
+$("sampAudio").onended=function(){$("sbPlay").textContent="▶"};
+function tr(k){return T[L][k]||k}
+
+function applyLang(){
+  document.documentElement.lang=L; document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=tr(e.dataset.t)});
+  document.querySelectorAll("[data-t-html]").forEach(function(e){e.innerHTML=tr(e.dataset.tHtml)});
+  document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=tr(e.dataset.p)});
+  $("lang-en").setAttribute("aria-pressed",L==="en"); $("lang-ar").setAttribute("aria-pressed",L==="ar");
+  buildChips(); buildStyles(); buildSlots(); buildRefs(); ctrInit(); summary();
+}
+function buildChips(){
+  function mk(id,arr,key){var box=$(id);box.innerHTML="";arr.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=p[L==="ar"?1:0];b.setAttribute("aria-pressed",S[key]===i);b.onclick=function(){S[key]=i;buildChips();summary();if(key==="occ")$("occOtherWrap").hidden=(i!==OCC.length-1);if(key==="style")startSample()};box.appendChild(b)})}
+  mk("occChips",OCC,"occ"); mk("styleChips",STY,"style");
+  $("occOtherWrap").hidden=(S.occ!==OCC.length-1);
+}
+function buildSlots(){
+  var box=$("slots");box.innerHTML="";
+  for(var i=0;i<S.count;i++){(function(i){
+    var w=document.createElement("div");
+    var nm=$("name"+(i+1)).value.trim();
+    w.innerHTML='<div class="slotLabel">'+tr("tPhoto")+" "+(nm?esc(nm):(i+1))+'</div><div class="drop" id="drop'+i+'"><input type="file" accept="image/*" id="file'+i+'" aria-label="'+tr("tPhoto")+" "+(i+1)+'"><div class="ph"><span class="ic" aria-hidden="true">📷</span><b>'+tr("tDrop")+'</b></div></div>';
+    box.appendChild(w);
+    var d=w.querySelector(".drop"),f=w.querySelector("input");
+    if(S.photos[i])showPrev(d,i);
+    f.onchange=function(){if(f.files[0])load(f.files[0],i)};
+    ["dragover","dragenter"].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add("over")})});
+    ["dragleave","drop"].forEach(function(ev){d.addEventListener(ev,function(){d.classList.remove("over")})});
+    d.addEventListener("drop",function(e){e.preventDefault();if(e.dataTransfer.files[0])load(e.dataTransfer.files[0],i)});
+  })(i)}
+}
+
+function buildRefs(){
+  var box=$("refSlots");if(!box)return;var keep=[];box.querySelectorAll(".refrow").forEach(function(r,i){keep[i]={n:r.querySelector(".rn").value,d:r.querySelector(".rd").value}});box.innerHTML="";
+  for(var i=0;i<3;i++){(function(i){
+    var w=document.createElement("div");w.className="refrow";
+    w.innerHTML='<div class="refnum">'+(i+1)+'</div><div class="drop refdrop"><input type="file" accept="image/*" aria-label="'+tr("tRef")+" "+(i+1)+'"><div class="ph"><svg class="refic" viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30" rx="5"/><circle cx="17" cy="20" r="3.5"/><path d="M6 33l11-10 9 8 6-5 10 9"/><path d="M36 4v8M32 8h8" stroke="var(--gold,#f5c451)"/></svg><b>'+tr("tRef")+" "+(i+1)+'</b></div></div><div class="refinf"><input class="in rn" maxlength="80" placeholder="'+tr("refEx"+i)+'"><textarea class="in rd" rows="2" maxlength="400" placeholder="'+tr("refDesc")+'"></textarea></div>';
+    box.appendChild(w);
+    if(keep[i]){w.querySelector(".rn").value=keep[i].n;w.querySelector(".rd").value=keep[i].d}
+    var d=w.querySelector(".drop"),f=w.querySelector("input[type=file]");
+    if(S.refs[i]){var im=document.createElement("img");im.src=S.refs[i].data;im.alt="";d.appendChild(im);f.style.display="none";var rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="✕";rm.onclick=function(e){e.preventDefault();S.refs[i]=null;buildRefs()};d.appendChild(rm)}
+    f.onchange=function(){var file=f.files[0];if(!file||!/^image\//.test(file.type))return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1600,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);S.refs[i]={file:(file.name||"ref").replace(/\.[^.]+$/,"")+".jpg",data:c.toDataURL("image/jpeg",.88)};buildRefs()};im.src=r.result};r.readAsDataURL(file)};
+  })(i)}
+}
+function refList(){var o=[];if($("refBox").hidden)return o;document.querySelectorAll("#refSlots .refrow").forEach(function(r,i){if(S.refs[i])o.push({name:r.querySelector(".rn").value.trim(),description:r.querySelector(".rd").value.trim(),file:S.refs[i].file,data:S.refs[i].data})});return o}
+
+var CTR_BASE=1251,ctrVal=CTR_BASE;
+function ctrShow(n,anim){var el=document.getElementById("ctrNum");if(!el)return;var from=anim?ctrVal:n,t0=Date.now();ctrVal=n;if(!anim||from===n){el.textContent=n.toLocaleString("en-US");return}(function st(){var p=Math.min(1,(Date.now()-t0)/900);el.textContent=Math.round(from+(n-from)*p).toLocaleString("en-US");if(p<1)requestAnimationFrame(st)})()}
+function ctrLocal(){try{return parseInt(localStorage.getItem("tb_ctr_local")||"0",10)||0}catch(e){return 0}}
+function ctrInit(){ctrShow(CTR_BASE+ctrLocal(),false);if(!ENDPOINT)return;try{fetch(ENDPOINT+"?action=count").then(function(r){return r.json()}).then(function(j){if(j&&typeof j.count==="number")ctrShow(CTR_BASE+j.count,true)}).catch(function(){})}catch(e){}}
+function ctrBump(){try{localStorage.setItem("tb_ctr_local",String(ctrLocal()+1))}catch(e){}ctrShow(ctrVal+1,true)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function showPrev(d,i){
+  var img=document.createElement("img");img.src=S.photos[i].data;img.alt="";d.appendChild(img);
+  d.querySelector("input").style.display="none";
+  var rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="✕";rm.setAttribute("aria-label",tr("tChange"));
+  rm.onclick=function(e){e.preventDefault();S.photos[i]=null;buildSlots();summary()};d.appendChild(rm);
+}
+function load(file,i){
+  if(!/^image\//.test(file.type))return;
+  var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
+    var M=2048,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    var ph={name:(file.name||"photo").replace(/\.[^.]+$/,"")+".jpg",data:c.toDataURL("image/jpeg",.9)};
+    function accept(){S.photos[i]=ph;buildSlots();summary()}
+    faceCheck(c).then(function(has){if(has!==false){accept();return}
+      faceAsk(c.toDataURL("image/jpeg",.5),function(ok){if(ok)accept();else{S.photos[i]=null;buildSlots();summary()}})});
+  };im.src=r.result};r.readAsDataURL(file);
+}
+var FACE_P=null;
+function faceLoad(){if(FACE_P)return FACE_P;FACE_P=new Promise(function(res,rej){var sc=document.createElement("script");sc.src="vendor/face-api.js";sc.onload=function(){try{faceapi.nets.tinyFaceDetector.loadFromUri("vendor/models").then(function(){res(true)},rej)}catch(e){rej(e)}};sc.onerror=rej;document.head.appendChild(sc)});FACE_P.catch(function(){FACE_P=null});return FACE_P}
+function faceSmall(c){var k=Math.min(1,640/Math.max(c.width,c.height)),s=document.createElement("canvas");s.width=Math.max(1,Math.round(c.width*k));s.height=Math.max(1,Math.round(c.height*k));s.getContext("2d").drawImage(c,0,0,s.width,s.height);return s}
+function faceDetect(cv){return faceapi.detectAllFaces(cv,new faceapi.TinyFaceDetectorOptions({inputSize:512,scoreThreshold:.4})).then(function(a){return !!(a&&a.length)})}
+function faceCheck(canvas){var cv=faceSmall(canvas);var t=new Promise(function(r){setTimeout(function(){r(null)},20000)});var d=faceLoad().then(function(){return faceDetect(cv).catch(function(){return faceapi.tf.setBackend("cpu").then(function(){return faceDetect(cv)})})}).catch(function(){FACE_P=null;return null});return Promise.race([d,t])}
+function faceAsk(thumb,cb){var m=$("faceModal");$("faceImg").src=thumb;m.hidden=false;function done(v){m.hidden=true;cb(v)}$("faceRetry").onclick=function(){done(false)};$("faceOk").onclick=function(){done(true)}}
+function seg(id,fn){var box=$(id);box.querySelectorAll("button").forEach(function(b){b.onclick=function(){box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});fn(b.dataset);summary()}})}
+seg("countSeg",function(d){S.count=+d.n;$("name2wrap").hidden=S.count<2;buildSlots()});
+seg("songSeg",function(d){S.song=d.v==="yes";$("songOpts").hidden=!S.song});
+seg("replySeg",function(d){S.reply=d.v;var w=$("wa");w.required=d.v==="whatsapp";var lb=document.querySelector('label[for="wa"]');if(lb)lb.dataset.t=d.v==="whatsapp"?"waReq":"wa";applyLang&&applyLang()});
+seg("videoSeg",function(d){S.video=d.v==="yes";$("videoOpts").hidden=!S.video;if(!S.video){S.long=false;$("longVid").checked=false}});
+$("longVid").onchange=function(){S.long=this.checked;summary()};
+seg("refUseSeg",function(d){$("refBox").hidden=d.v!=="yes"});
+seg("lyrSeg",function(d){S.lyr=d.v;$("lyrOwnBox").hidden=d.v!=="own"});
+seg("langSeg",function(d){S.songLang=d.v;$("arWarn").hidden=d.v==="en";if(S.style!==null&&S.song)startSample()});
+["name1","name2","occOther","yourName"].forEach(function(id){$(id).addEventListener("input",function(){summary();if(id.indexOf("name")===0){buildSlotsLabelsOnly()}})});
+function buildSlotsLabelsOnly(){var ls=document.querySelectorAll(".slotLabel");ls.forEach(function(l,i){var nm=$("name"+(i+1)).value.trim();l.textContent=tr("tPhoto")+" "+(nm||(i+1))});$("demoName").textContent=$("name1").value.trim()||"Sara"}
+
+function names(){var a=[$("name1").value.trim()];if(S.count>1)a.push($("name2").value.trim());return a.filter(Boolean)}
+function occText(){if(S.occ===null)return"";return S.occ===OCC.length-1?($("occOther").value.trim()||OCC[S.occ][L==="ar"?1:0]):OCC[S.occ][L==="ar"?1:0]}
+function summary(){try{updateSample()}catch(e){}
+  var rows=[[tr("sFor"),names().join(" + ")||tr("none")],[tr("sPhotos"),S.photos.slice(0,S.count).filter(Boolean).length+" / "+S.count],[tr("sOcc"),occText()||tr("none")],
+   [tr("sSong"),S.song?((S.style!==null?STY[S.style][L==="ar"?1:0]:tr("none"))+" · "+(S.songLang==="en"?"English":S.songLang==="eg"?"العربية المصرية":"العربية")):tr("noSong")],[tr("sVideo"),S.video?((S.vstyle!==null?VST[S.vstyle][L==="ar"?1:0]:tr("none"))+" · "+(S.long?tr("durLong"):tr("durOne"))):tr("noVideo")],[tr("sBy"),$("yourName").value.trim()||tr("none")]];
+  $("sumList").innerHTML=rows.map(function(r){return'<div class="r"><dt>'+r[0]+'</dt><dd>'+esc(String(r[1]))+'</dd></div>'}).join("");renderPrice();
+}
+function calc(){var t=S.video?(S.long?PRICING.videoLong:PRICING.video):(S.song?PRICING.song:0);return{total:t,down:t>0?Math.min(PRICING.down,t):0}}
+function fmt(n){return n.toLocaleString(L==="ar"?"ar-EG":"en-US")+" "+PRICING.currency[L]}
+function renderPrice(){var c=calc();$("pbar").innerHTML='<span>'+tr("total")+'</span><b>'+fmt(c.total)+'</b><span>'+tr("down")+': '+fmt(c.down)+'</span>';$("priceBox").innerHTML=(PRICING.sample?'<span class="samp">'+tr("sampleP")+'</span>':'')+'<dl><div class="r"><dt>'+tr("total")+'</dt><dd>'+fmt(c.total)+'</dd></div><div class="r hl"><dt>'+tr("down")+'</dt><dd>'+fmt(c.down)+'</dd></div></dl>'}
+function payUrl(){return DEPOSIT_LINK}
+function payClick(e){var u=payUrl();if(!u){e.preventDefault();toast(tr("noPay"))}else{this.href=u}}
+$("payBtn2").addEventListener("click",payClick);
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},3500)}
+function setErr(id,msg,inputs){$(id).textContent=msg||"";(inputs||[]).forEach(function(i){$(i).classList.toggle("bad",!!msg)})}
+
+function validate(){
+  var ok=true,first=null;function bad(id,msg,ins){setErr(id,msg,ins);if(msg){ok=false;if(!first)first=id}}
+  var n1=$("name1").value.trim(),n2=$("name2").value.trim();
+  bad("e-names",(!n1||(S.count>1&&!n2))?tr("eName"):"",["name1","name2"]);
+  bad("e-photos",S.photos.slice(0,S.count).some(function(p){return!p})?tr("ePhoto"):"");
+  bad("e-occ",S.occ===null?tr("eOcc"):"");
+  bad("e-style",(S.song&&S.style===null)?tr("eStyle"):"");
+  bad("e-vstyle",(S.video&&S.vstyle===null)?tr("eVstyle"):"");
+  bad("e-deliver",(!S.song&&!S.video)?tr("eDel"):"");
+  var em=$("email").value.trim();
+  var waBad=S.reply==="whatsapp"&&$("wa").value.replace(/\D/g,"").length<8;
+  bad("e-you",(!$("yourName").value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))?tr("eYou"):(waBad?tr("eWa"):""),["yourName","email"]);
+  if(first)$(first).scrollIntoView({behavior:"smooth",block:"center"});
+  return ok;
+}
+$("form").addEventListener("submit",function(e){
+  e.preventDefault();if(!validate())return;
+  var b=$("submitBtn");b.disabled=true;b.firstElementChild.textContent=tr("sending");
+  var c=calc(),ph=S.photos.slice(0,S.count).filter(Boolean);
+  var payload={type:"new_order",submittedAt:new Date().toISOString(),pageLanguage:L,pageUrl:location.href,
+    requesterName:$("yourName").value.trim(),requesterEmail:$("email").value.trim(),requesterWhatsApp:$("wa").value.trim(),preferredReply:S.reply,
+    recipients:names(),personCount:S.count,occasion:OCC[S.occ][0]===("Other")?$("occOther").value.trim():OCC[S.occ][0],
+    notes:$("notes").value.trim(),
+    wantSong:S.song,lyricsMode:S.song?(S.lyr==="own"?"customer wrote own lyrics":"write for customer"):null,customerLyrics:(S.song&&S.lyr==="own")?$("lyrics").value:null,songLanguage:S.song?S.songLang:null,musicStyle:S.song?STY[S.style][0]:null,musicStyleAr:S.song?STY[S.style][1]:null,
+    wantVideo:S.video,videoLength:S.video?(S.long?"full video (more than 1 minute)":"1 minute"):null,longVideoTicked:!!S.long,
+    videoStyle:S.video?VST[S.vstyle][0]:null,videoStyleAr:S.video?VST[S.vstyle][1]:null,videoStyleDescription:S.video?VST[S.vstyle][2]:null,
+    estimatedTotal:c.total,downPayment:c.down,remainingBalance:c.total-c.down,depositLink:DEPOSIT_LINK,currency:PRICING.currency.en,
+    photoCount:ph.length,photos:ph,referenceCount:refList().length,refs:refList(),
+    agreementAccepted:!!($("agree")&&$("agree").checked),userAgent:navigator.userAgent,timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")};
+  var finish=function(demo){ctrBump();b.disabled=false;b.firstElementChild.textContent=tr("submit");$("depAmt").textContent=tr("depLbl")+" "+fmt(calc().down);$("done").hidden=false;$("demoNote").hidden=!demo;$("demoNote").textContent=demo?tr("demo"):"";burst()};
+  if(!ENDPOINT){setTimeout(function(){finish(true)},600);return}
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+   .then(function(){finish(false)}).catch(function(){b.disabled=false;b.firstElementChild.textContent=tr("submit");toast(tr("failed"))});
+});
+window.__last=null;
+$("paidBtn").onclick=function(){var btn=this;btn.disabled=true;
+  var p={type:"deposit_paid_claim",claimedAt:new Date().toISOString(),requesterName:$("yourName").value.trim(),requesterEmail:$("email").value.trim(),requesterWhatsApp:$("wa").value.trim(),downPayment:calc().down,currency:PRICING.currency.en,estimatedTotal:calc().total,recipients:names(),occasion:OCC[S.occ][0]===("Other")?$("occOther").value.trim():OCC[S.occ][0],preferredReply:S.reply,wantSong:S.song,wantVideo:S.video,musicStyle:S.song?STY[S.style][0]:null,videoStyle:S.video?VST[S.vstyle][0]:null};
+  var ok=function(){$("paidMsg").hidden=false;$("paidMsg").textContent=tr("paidThanks")};
+  if(!ENDPOINT){ok();return}
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(ok).catch(function(){btn.disabled=false;toast(tr("failed"))})};
+$("again").onclick=function(){location.reload()};
+$("lang-en").onclick=function(){L="en";applyLang()};$("lang-ar").onclick=function(){L="ar";applyLang()};
+
+function burst(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var c=$("fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  var cols=["#f5b942","#ff6a5c","#5fe3b5","#f6efe3"],P=[];
+  for(var i=0;i<140;i++)P.push({x:c.width/2,y:c.height/2.2,vx:(Math.random()-.5)*14,vy:Math.random()*-13-3,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%4]});
+  var f=0;(function t(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p){p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+   if(++f<170)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})();
+}
+applyLang();
+
+(function(){var v=document.getElementById("sampleVid"),b=document.getElementById("unmute");if(!v||!b)return;
+var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
+b.onclick=function(){v.muted=false;v.currentTime=0;v.play();b.style.display="none"};
+v.addEventListener("volumechange",function(){if(!v.muted)b.style.display="none"});})();
+
+
+(function(){var cta=document.querySelector("a.cta");if(!cta)return;cta.addEventListener("click",function(e){e.preventDefault();var o=document.getElementById("order");if(o.hidden){o.hidden=false;o.classList.add("reveal");requestAnimationFrame(function(){o.classList.add("in-view")});try{buildSlots();buildRefs()}catch(x){}}setTimeout(function(){o.scrollIntoView({behavior:"smooth",block:"start"})},60)})})();
+(function(){try{var els=document.querySelectorAll(".step,.hero,.sample");els.forEach(function(e){e.classList.add("reveal")});if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in-view")});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in-view");io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add("in-view")})},2500)}catch(e){}})();
+</script>
+<style id="rst">.rstbtn{margin-inline-start:auto;margin-inline-end:10px;background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}.rstbtn:hover{background:rgba(255,255,255,.16)}.rstbtn[hidden],.rstmodal[hidden]{display:none!important}.rstmodal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px}.rstbox{background:var(--ink,#101322);color:var(--text);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:22px;max-width:360px;width:100%;text-align:center}.rstbox h3{margin:0 0 8px}.rstbox p{margin:0 0 18px;opacity:.85;line-height:1.6}.rstact{display:flex;gap:10px}.rstact button{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--text);font:inherit;cursor:pointer}.rstact #rstYes{background:#f5b942;color:#1a1200;border-color:#f5b942;font-weight:700}@media(max-width:520px){.rstbtn{padding:6px 10px;font-size:.78rem;margin-inline-end:6px}}</style>
+<script>(function(){var b=document.getElementById("resetBtn"),m=document.getElementById("rstModal"),o=document.getElementById("order");if(!b||!m||!o)return;function sync(){b.hidden=o.hidden}new MutationObserver(sync).observe(o,{attributes:true,attributeFilter:["hidden"]});sync();b.onclick=function(){m.hidden=false};document.getElementById("rstNo").onclick=function(){m.hidden=true};m.addEventListener("click",function(e){if(e.target===m)m.hidden=true});document.getElementById("rstYes").onclick=function(){m.hidden=true;window.scrollTo(0,0);location.reload()}})();</script>
+<script>(function(){var v=document.getElementById("sampleVid");if(!v)return;var P=["img/sample_hd_0.mp4","img/sample_hd_1.mp4","img/sample_hd_2.mp4","img/sample_hd_3.mp4"],i=0;v.addEventListener("ended",function(){i=(i+1)%P.length;v.src=P[i];v.play().catch(function(){})})})();</script>
+</body>
+</html>
