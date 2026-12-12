@@ -374,6 +374,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 #sampBtn{display:none}
 @media (max-width:980px){.sbar{bottom:74px}}
 </style>
+<div id="sendModal" hidden style="position:fixed;inset:0;z-index:99999;background:rgba(5,8,20,.88);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:380px;width:100%;text-align:center;background:#161431;border:2px solid #f5c451;border-radius:24px;padding:22px 20px;color:#fff"><div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-bottom:16px"><img src="img/style0.jpg" alt="" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35)"><div style="width:64px;height:64px;border:6px solid rgba(245,196,81,.3);border-top-color:#f5c451;border-radius:50%;animation:sndspin 1s linear infinite"></div></div></div><h3 id="sendT" style="font-size:1.3rem;margin-bottom:8px"></h3><p id="sendP" style="color:#f5c451;font-weight:700;margin-bottom:6px"></p><p id="sendN" style="opacity:.75;font-size:.9rem"></p></div></div>
+<div id="errModal" hidden style="position:fixed;inset:0;z-index:99999;background:rgba(5,8,20,.9);display:flex;align-items:center;justify-content:center;padding:20px"><div style="max-width:400px;width:100%;text-align:center;background:#1d1230;border:2px solid #ff6a5c;border-radius:24px;padding:24px 20px;color:#fff"><div style="font-size:3rem">❌</div><h3 id="errT" style="font-size:1.3rem;margin:6px 0 12px"></h3><p id="errWhy" style="color:#ff9d92;font-weight:800;margin-bottom:6px"></p><p id="errMsg" style="background:rgba(255,255,255,.07);border-radius:12px;padding:12px;line-height:1.6;word-break:break-word;margin-bottom:12px"></p><p id="errWa" style="font-size:.9rem;opacity:.85;margin-bottom:14px"></p><div style="display:flex;gap:10px"><button id="errRetry" type="button" style="flex:1;padding:12px;border:0;border-radius:14px;background:#f5c451;color:#1a1530;font-weight:800;cursor:pointer;font-size:1rem"></button><button id="errClose" type="button" style="flex:1;padding:12px;border-radius:14px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);font-weight:700;cursor:pointer;font-size:1rem"></button></div></div></div>
+<style>@keyframes sndspin{to{transform:rotate(360deg)}}#sendModal[hidden],#errModal[hidden]{display:none!important}</style>
 <div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneT">
   <div class="card">
     <div class="big" aria-hidden="true">🎉</div>
@@ -417,7 +420,7 @@ var T = {
   ctrLbl:"How many occasion requests fulfilled",refQ:"Reference images for the video (optional, up to 3)",refH:"Add objects, places, pets or items you want to appear in the video. Give each one a name and a short description.",refName:"Name (e.g. My dog Max)",refDesc:"Describe it and how it appears",tRef:"Reference",refExLbl:"Examples of reference images",exDog:"My dog",exHouse:"My house",exSchool:"My school",refEx0:"e.g. My dog Max",refEx1:"e.g. My house",refEx2:"e.g. My school",tPhoto:"Photo of",tDrop:"Tap or drop a photo",tChange:"Remove",
   sFor:"For",sOcc:"Occasion",sSong:"Song",sVideo:"Video clip",sPhotos:"Photos",sBy:"From",none:"—",noSong:"No song",noVideo:"No video",
   eName:"Please write the name.",ePhoto:"Please upload a photo for each person.",eOcc:"Please choose an occasion.",eStyle:"Please choose a music style.",eDel:"Choose at least a song or a video clip.",eYou:"Please add your name and a valid email.",
-  sending:"Sending…",failed:"Could not send. Please check your connection and try again.",noPay:"The payment link has not been added yet.",demo:"Preview mode: nothing was sent. Set ENDPOINT to go live."},
+  sendT:"Sending your request…",sendP:"Please don't close this page. This may take a little while.",sendN:"Uploading your photos and details",errT:"Your request was NOT sent",errWhy:"What blocked it:",errRetry:"Try again",errClose:"Close",errNet:"The connection to the sending service was blocked or lost (internet problem, VPN, ad-blocker or firewall).",errTime:"Sending took too long and timed out (slow connection or large photos).",errMail:"The mail service refused the request",errWa:"You can also send your details on WhatsApp: +201120330026",  sending:"Sending…",failed:"Could not send. Please check your connection and try again.",noPay:"The payment link has not been added yet.",demo:"Preview mode: nothing was sent. Set ENDPOINT to go live."},
  ar:{sampPlay:"استمع إلى عينة بهذا النمط",sampSoon:"العينة قريباً",sampNote:"هذه عينة بأسماء تجريبية. أغنيتك ستُصنع بأسماءك ومناسبتك.",longQ:"اجعله أطول من دقيقة (فيديو كامل)",longH:"اختر هذا للحصول على فيديو كامل أطول.",durOne:"دقيقة",durLong:"فيديو كامل",sampleH:"نموذج من أعمالنا",unmute:"🔊 تشغيل الصوت",sampleP2:"فيديو ذكرى سنوية مصنوع من حكاية زوجين.",vstyleQ:"اختر شكل الفيديو (باستخدام الصور التي ترفقها)",disc:"لتأكيد الجدية وبدء العمل على طلبك، يلزم دفع عربون مقدم. ويُحدَّد السعر حسب الخيارات التي تختارها.",total:"الإجمالي التقديري",down:"العربون المطلوب الآن",sampleP:"أسعار تجريبية (للمعاينة فقط)",eVstyle:"من فضلك اختر شكل الفيديو.",brand:"جسر الزمن",heroTitle:'أغنية وفيديو مصنوعان <em>خصيصاً لهم</em>',heroSub:"قل لنا لمن هذه اللحظة. نحوّل صورك وكلماتك إلى أغنية شخصية وفيديو قصير يحتفظون به للأبد.",heroCta:"ابدأ طلبك",pill1:"أعياد الميلاد",pill2:"الذكرى السنوية",pill3:"الأفراح",pill4:"التخرج",pill5:"وأي مناسبة",demoTag:"عيد ميلاد سعيد",demoSub:"أغنية وفيديو وحكايتك",
   s1:"لمن هذا الفيديو؟",s1h:"اكتب الاسم كما تريده أن يُغنّى ويظهر.",one:"شخص واحد",two:"شخصان",name1:"اسم الشخص",name2:"اسم الشخص الثاني",namePh:"مثال: سارة",namePh2:"مثال: عمر",
   s2:"ارفع صورته",s2h:"الصورة الواضحة للوجه تعطي أفضل نتيجة. JPG أو PNG.",photoWarn:"تنبيه مهم: ارفع الصورة بأعلى دقة (Resolution) متاحة لديك، واضحة ومضاءة جيداً ويظهر الوجه بوضوح، للحصول على أفضل محاكاة. الصور منخفضة الجودة أو غير الواضحة تعطي نتيجة أضعف.",
@@ -430,7 +433,7 @@ var T = {
   ctrLbl:"عدد طلبات المناسبات التي تم تنفيذها",refQ:"صور مرجعية للفيديو (اختياري، حتى 3 صور)",refH:"أضف أشياء أو أماكن أو حيوانات أليفة تريد ظهورها في الفيديو، وأعطِ كل صورة اسماً ووصفاً قصيراً.",refName:"الاسم (مثال: كلبي ماكس)",refDesc:"الوصف وكيف تظهر في الفيديو",tRef:"مرجع",refExLbl:"أمثلة على الصور المرجعية",exDog:"كلبي",exHouse:"بيتي",exSchool:"مدرستي",refEx0:"مثال: كلبي ماكس",refEx1:"مثال: بيتي",refEx2:"مثال: مدرستي",tPhoto:"صورة",tDrop:"اضغط أو اسحب صورة",tChange:"حذف",
   sFor:"إلى",sOcc:"المناسبة",sSong:"الأغنية",sVideo:"مقطع الفيديو",sPhotos:"الصور",sBy:"من",none:"—",noSong:"بدون أغنية",noVideo:"بدون فيديو",
   eName:"من فضلك اكتب الاسم.",ePhoto:"من فضلك ارفع صورة لكل شخص.",eOcc:"من فضلك اختر المناسبة.",eStyle:"من فضلك اختر نوع الموسيقى.",eDel:"اختر أغنية أو مقطع فيديو على الأقل.",eYou:"من فضلك اكتب اسمك وبريداً صحيحاً.",
-  sending:"جارٍ الإرسال…",failed:"تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى.",noPay:"لم يتم إضافة رابط الدفع بعد.",demo:"وضع المعاينة: لم يُرسل شيء. اضبط ENDPOINT للتشغيل الفعلي."}
+  sendT:"جارٍ الإرسال…",sendP:"من فضلك لا تغلق هذه الصفحة، قد ياخد الإرسال بعض الوقت.",sendN:"بنرفع صورك وبياناتك",errT:"لم يتم إرسال طلبك",errWhy:"سبب المنع:",errRetry:"حاول مرة أخرى",errClose:"إغلاق",errNet:"تم حجب أو انقطاع الاتصال بخدمة الإرسال (مشكلة إنترنت أو VPN أو مانع إعلانات أو جدار حماية).",errTime:"الإرسال أخد وقت طويل وانتهت المهلة (إنترنت بطيء أو صور كبيرة).",errMail:"خدمة البريد رفضت الطلب",errWa:"تقدر كمان تبعت بياناتك على واتساب: ‎+201120330026",  sending:"جارٍ الإرسال…",failed:"تعذر الإرسال. تحقق من الاتصال وحاول مرة أخرى.",noPay:"لم يتم إضافة رابط الدفع بعد.",demo:"وضع المعاينة: لم يُرسل شيء. اضبط ENDPOINT للتشغيل الفعلي."}
 };
 var OCC=[["Birthday","عيد ميلاد"],["Anniversary","ذكرى سنوية"],["Wedding","زفاف"],["Engagement","خطوبة"],["Graduation","تخرج"],["New baby","مولود جديد"],["Mother's Day","عيد الأم"],["Father's Day","عيد الأب"],["Eid","عيد"],["Ramadan","رمضان"],["Get well soon","الشفاء العاجل"],["Congratulations","تهنئة"],["Retirement","تقاعد"],["Thank you","شكراً"],["Other","أخرى"]];
 var STY=[["Shaabi","شعبي"],["Mahraganat","مهرجانات"],["Arabic pop","بوب عربي"],["Khaleeji","خليجي"],["Tarab / classic Arabic","طرب كلاسيكي"],["Oriental / Sharqi","شرقي"],["Zaffa (wedding)","زفة"],["Sufi / spiritual","صوفي"],["Nasheed (vocals only)","أنشودة"],["Pop","بوب"],["Acoustic","أكوستيك"],["Piano ballad","بالاد بيانو"],["R&B","آر أند بي"],["Hip-hop / Rap","هيب هوب"],["EDM / Dance","دانس"],["Rock","روك"],["Jazz","جاز"],["Latin","لاتيني"],["Reggae","ريغي"],["Country","كانتري"],["Orchestral / cinematic","أوركسترا سينمائي"],["Lo-fi chill","لو فاي هادئ"]];
@@ -693,6 +696,16 @@ function validate(){
   if(first)$(first).scrollIntoView({behavior:"smooth",block:"center"});
   return ok;
 }
+function postJSON(p){return new Promise(function(res){
+  var ac=("AbortController" in window)?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();res({ok:false,reason:tr("errTime")})},120000);
+  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p),signal:ac?ac.signal:undefined})
+   .then(function(r){return r.text().then(function(t){clearTimeout(tm);
+     if(t.trim()==="ok")return res({ok:true});
+     var m=t.match(/(Exception|Error)[^<\n]{0,220}/i),d=m?m[0]:(t.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,200)||("HTTP "+r.status));
+     res({ok:false,reason:tr("errMail")+": "+d})})})
+   .catch(function(){clearTimeout(tm);res({ok:false,reason:tr("errNet")})})})}
+function showSend(on){["sendT","sendP","sendN"].forEach(function(i){$(i).textContent=tr(i)});$("sendModal").hidden=!on}
+function showErr(reason,retry){$("errT").textContent=tr("errT");$("errWhy").textContent=tr("errWhy");$("errMsg").textContent=reason;$("errWa").textContent=tr("errWa");$("errRetry").textContent=tr("errRetry");$("errClose").textContent=tr("errClose");$("errModal").hidden=false;$("errRetry").onclick=function(){$("errModal").hidden=true;retry()};$("errClose").onclick=function(){$("errModal").hidden=true}}
 $("form").addEventListener("submit",function(e){
   e.preventDefault();if(!validate())return;
   var b=$("submitBtn");b.disabled=true;b.firstElementChild.textContent=tr("sending");
@@ -709,15 +722,16 @@ $("form").addEventListener("submit",function(e){
     agreementAccepted:!!($("agree")&&$("agree").checked),userAgent:navigator.userAgent,timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"")};
   var finish=function(demo){ctrBump();b.disabled=false;b.firstElementChild.textContent=tr("submit");$("depAmt").textContent=tr("depLbl")+" "+fmt(calc().down);$("done").hidden=false;$("demoNote").hidden=!demo;$("demoNote").textContent=demo?tr("demo"):"";burst()};
   if(!ENDPOINT){setTimeout(function(){finish(true)},600);return}
-  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
-   .then(function(){finish(false)}).catch(function(){b.disabled=false;b.firstElementChild.textContent=tr("submit");toast(tr("failed"))});
+  var attempt=function(){showSend(true);postJSON(payload).then(function(r){showSend(false);
+    if(r.ok)finish(false);else{b.disabled=false;b.firstElementChild.textContent=tr("submit");showErr(r.reason,attempt)}})};
+  attempt();
 });
 window.__last=null;
 $("paidBtn").onclick=function(){var btn=this;btn.disabled=true;
   var p={type:"deposit_paid_claim",claimedAt:new Date().toISOString(),requesterName:$("yourName").value.trim(),requesterEmail:$("email").value.trim(),requesterWhatsApp:$("wa").value.trim(),downPayment:calc().down,currency:PRICING.currency.en,estimatedTotal:calc().total,recipients:names(),occasion:OCC[S.occ][0]===("Other")?$("occOther").value.trim():OCC[S.occ][0],preferredReply:S.reply,wantSong:S.song,wantVideo:S.video,musicStyle:S.song?STY[S.style][0]:null,videoStyle:S.video?VST[S.vstyle][0]:null};
   var ok=function(){$("paidMsg").hidden=false;$("paidMsg").textContent=tr("paidThanks")};
   if(!ENDPOINT){ok();return}
-  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)}).then(ok).catch(function(){btn.disabled=false;toast(tr("failed"))})};
+  var go=function(){showSend(true);postJSON(p).then(function(r){showSend(false);if(r.ok)ok();else{btn.disabled=false;showErr(r.reason,go)}})};go()};
 $("again").onclick=function(){location.reload()};
 $("lang-en").onclick=function(){L="en";applyLang()};$("lang-ar").onclick=function(){L="ar";applyLang()};
 
